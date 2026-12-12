@@ -1,0 +1,8 @@
+.vs/
+*/crash_logs/
+
+# User-specific files
+*.rsuser
+*.suo
+*.user
+*.userosscache

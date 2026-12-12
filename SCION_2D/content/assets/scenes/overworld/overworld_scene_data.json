@@ -1,0 +1,30 @@
+{
+    "scene_data": {
+        "name": "overworld",
+        "tilemapPath": "overworld\\overworld_tilemap.json",
+        "objectmapPath": "overworld\\overworld_objects.json",
+        "defaultMusic": "",
+        "canvas": {
+            "width": 640,
+            "height": 480,
+            "tileWidth": 16,
+            "tileHeight": 16
+        },
+        "mapType": "grid",
+        "playerStart": {
+            "enabled": false,
+            "character": "default",
+            "position": {
+                "x": 0.0,
+                "y": 0.0
+            }
+        },
+        "sprite_layers": [
+            {
+                "layerName": "background",
+                "bVisible": true
+            }
+        ],
+        "sceneFolders": []
+    }
+}

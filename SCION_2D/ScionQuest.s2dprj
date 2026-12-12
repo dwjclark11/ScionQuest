@@ -1,0 +1,91 @@
+{
+    "warnings": {
+        "warning": "THIS FILE IS ENGINE GENERATED.",
+        "warning": "DO NOT CHANGE UNLESS YOU KNOW WHAT YOU ARE DOING."
+    },
+    "project_data": {
+        "project_name": "ScionQuest",
+        "main_lua_script": "scripts\\main.lua",
+        "file_icon": "",
+        "game_type": "No Type",
+        "copyright": "",
+        "version": "1.0.0.0",
+        "description": "",
+        "default_scene": "overworld",
+        "assets": {
+            "textures": [
+                {
+                    "name": "Overworld",
+                    "path": "assets\\textures\\Overworld.png",
+                    "bPixelArt": true,
+                    "bTilemap": true
+                }
+            ],
+            "soundfx": [],
+            "music": [],
+            "fonts": [],
+            "scenes": [
+                {
+                    "name": "overworld",
+                    "sceneData": "assets/scenes\\overworld\\overworld_scene_data.json"
+                }
+            ],
+            "prefabs": []
+        },
+        "physics": {
+            "enabled": true,
+            "gravity": 9.8,
+            "velocityIterations": 10,
+            "positionIterations": 8
+        },
+        "audio_config": {
+            "bGlobalEnabled": false,
+            "globalVolume": 100,
+            "bMusicOverrideEnabled": false,
+            "musicVolume": 100,
+            "allocatedChannels": 8,
+            "sound_channel_data": [
+                {
+                    "channelID": 0,
+                    "bEnabled": false,
+                    "volume": 100
+                },
+                {
+                    "channelID": 1,
+                    "bEnabled": false,
+                    "volume": 100
+                },
+                {
+                    "channelID": 2,
+                    "bEnabled": false,
+                    "volume": 100
+                },
+                {
+                    "channelID": 3,
+                    "bEnabled": false,
+                    "volume": 100
+                },
+                {
+                    "channelID": 4,
+                    "bEnabled": false,
+                    "volume": 100
+                },
+                {
+                    "channelID": 5,
+                    "bEnabled": false,
+                    "volume": 100
+                },
+                {
+                    "channelID": 6,
+                    "bEnabled": false,
+                    "volume": 100
+                },
+                {
+                    "channelID": 7,
+                    "bEnabled": false,
+                    "volume": 100
+                }
+            ]
+        }
+    }
+}
