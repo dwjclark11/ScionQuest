@@ -8,10 +8,36 @@
 
 main = { 
 	[1] = { 
-		init = function() --[[ Initialize global state variables here ]] end
+		init = function()
+			local reg = Registry()
+			gPlayerEnt = reg:findEntityByTag("Player")
+
+			if gPlayerEnt then
+				S2D_log( "Created Player: Tag[%s] Id[%d]", gPlayerEnt:name(), gPlayerEnt:id() )
+			end
+
+			gFollowCamera = FollowCamera( FollowCamParams({ scale = 2.0 }), gPlayerEnt )
+		end
 	}, 
 	[2] = { 
-		update = function() --[[ Main Lua Update function ]] end
+		update = function() 
+
+			local physics = gPlayerEnt:getComponent(PhysicsComp)
+
+			physics:setLinearVelocity(vec2(0, 0))
+
+			if Keyboard.pressed(KEY_W) then
+				physics:setLinearVelocity(vec2(0, -10))
+			elseif Keyboard.pressed(KEY_S) then
+				physics:setLinearVelocity(vec2(0, 10))
+			elseif Keyboard.pressed(KEY_A) then
+				physics:setLinearVelocity(vec2(-10, 0))
+			elseif Keyboard.pressed(KEY_D) then
+				physics:setLinearVelocity(vec2(10, 0))
+			end
+
+			gFollowCamera:update()
+		end
 	}, 
 	[3] = { 
 		render = function() --[[ Main Lua Render function ]] end

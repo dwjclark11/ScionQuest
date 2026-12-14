@@ -23,6 +23,22 @@
             {
                 "layerName": "background",
                 "bVisible": true
+            },
+            {
+                "layerName": "object",
+                "bVisible": true
+            },
+            {
+                "layerName": "actors",
+                "bVisible": true
+            },
+            {
+                "layerName": "player",
+                "bVisible": true
+            },
+            {
+                "layerName": "overlays",
+                "bVisible": true
             }
         ],
         "sceneFolders": []

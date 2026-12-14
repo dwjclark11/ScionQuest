@@ -1,3 +1,209 @@
 {
-    "game_objects": []
+    "game_objects": [
+        {
+            "components": {
+                "id": {
+                    "name": "Object",
+                    "group": ""
+                },
+                "transform": {
+                    "position": {
+                        "x": 216.60299,
+                        "y": 97.50015
+                    },
+                    "localPosition": {
+                        "x": 0.0,
+                        "y": 0.0
+                    },
+                    "scale": {
+                        "x": 1.0,
+                        "y": 1.0
+                    },
+                    "rotation": 0.0,
+                    "localRotation": 0.0
+                },
+                "sprite": {
+                    "width": 16.0,
+                    "height": 16.0,
+                    "startX": 0,
+                    "startY": 0,
+                    "layer": 2,
+                    "sTexture": "objects",
+                    "uvs": {
+                        "u": 0.00094,
+                        "v": 0.00156,
+                        "uvWidth": 0.0284,
+                        "uvHeight": 0.04687
+                    },
+                    "color": {
+                        "r": 255,
+                        "g": 255,
+                        "b": 255,
+                        "a": 255
+                    },
+                    "bHidden": false,
+                    "bIsoMetric": false,
+                    "isoCellX": 0,
+                    "isoCellY": 0
+                },
+                "boxCollider": {
+                    "width": 16,
+                    "height": 16,
+                    "offset": {
+                        "x": 0.0,
+                        "y": 0.0
+                    }
+                },
+                "physics": {
+                    "attributes": {
+                        "type": "STATIC",
+                        "density": 100.0,
+                        "friction": 0.0,
+                        "restitution": 0.0,
+                        "restitutionThreshold": 1.0,
+                        "radius": 0.0,
+                        "gravityScale": 0.0,
+                        "position": {
+                            "x": 0.0,
+                            "y": 0.0
+                        },
+                        "scale": {
+                            "x": 1.0,
+                            "y": 1.0
+                        },
+                        "boxSize": {
+                            "x": 0.0,
+                            "y": 0.0
+                        },
+                        "offset": {
+                            "x": 0.0,
+                            "y": 0.0
+                        },
+                        "bCircle": false,
+                        "bBoxShape": true,
+                        "bFixedRotation": true,
+                        "bIsSensor": false,
+                        "filterCategory": 4,
+                        "filterMask": 0,
+                        "groupIndex": 0,
+                        "objectData": {
+                            "tag": "Chest_1",
+                            "group": "",
+                            "bCollider": false,
+                            "bTrigger": false,
+                            "bIsFriendly": true
+                        }
+                    }
+                },
+                "relationship": {
+                    "parent": "",
+                    "nextSibling": "",
+                    "prevSibling": "",
+                    "firstChild": ""
+                }
+            }
+        },
+        {
+            "components": {
+                "id": {
+                    "name": "Player",
+                    "group": ""
+                },
+                "transform": {
+                    "position": {
+                        "x": 95.83361,
+                        "y": 97.50015
+                    },
+                    "localPosition": {
+                        "x": 0.0,
+                        "y": 0.0
+                    },
+                    "scale": {
+                        "x": 1.0,
+                        "y": 1.0
+                    },
+                    "rotation": 0.0,
+                    "localRotation": 0.0
+                },
+                "sprite": {
+                    "width": 16.0,
+                    "height": 32.0,
+                    "startX": 0,
+                    "startY": 0,
+                    "layer": 3,
+                    "sTexture": "character",
+                    "uvs": {
+                        "u": 0.00183,
+                        "v": 0.00195,
+                        "uvWidth": 0.05514,
+                        "uvHeight": 0.12109
+                    },
+                    "color": {
+                        "r": 255,
+                        "g": 255,
+                        "b": 255,
+                        "a": 255
+                    },
+                    "bHidden": false,
+                    "bIsoMetric": false,
+                    "isoCellX": 0,
+                    "isoCellY": 0
+                },
+                "circleCollider": {
+                    "radius": 8.0,
+                    "offset": {
+                        "x": 0.0,
+                        "y": 12.0
+                    }
+                },
+                "physics": {
+                    "attributes": {
+                        "type": "DYNAMIC",
+                        "density": 100.0,
+                        "friction": 0.0,
+                        "restitution": 0.0,
+                        "restitutionThreshold": 1.0,
+                        "radius": 0.0,
+                        "gravityScale": 0.0,
+                        "position": {
+                            "x": 0.0,
+                            "y": 0.0
+                        },
+                        "scale": {
+                            "x": 1.0,
+                            "y": 1.0
+                        },
+                        "boxSize": {
+                            "x": 0.0,
+                            "y": 0.0
+                        },
+                        "offset": {
+                            "x": 0.0,
+                            "y": 0.0
+                        },
+                        "bCircle": true,
+                        "bBoxShape": false,
+                        "bFixedRotation": true,
+                        "bIsSensor": false,
+                        "filterCategory": 0,
+                        "filterMask": 0,
+                        "groupIndex": 0,
+                        "objectData": {
+                            "tag": "Player",
+                            "group": "",
+                            "bCollider": false,
+                            "bTrigger": false,
+                            "bIsFriendly": true
+                        }
+                    }
+                },
+                "relationship": {
+                    "parent": "",
+                    "nextSibling": "",
+                    "prevSibling": "",
+                    "firstChild": ""
+                }
+            }
+        }
+    ]
 }

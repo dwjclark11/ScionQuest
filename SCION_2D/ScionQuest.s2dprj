@@ -19,6 +19,18 @@
                     "path": "assets\\textures\\Overworld.png",
                     "bPixelArt": true,
                     "bTilemap": true
+                },
+                {
+                    "name": "character",
+                    "path": "assets\\textures\\character.png",
+                    "bPixelArt": true,
+                    "bTilemap": false
+                },
+                {
+                    "name": "objects",
+                    "path": "assets\\textures\\objects.png",
+                    "bPixelArt": true,
+                    "bTilemap": false
                 }
             ],
             "soundfx": [],
@@ -34,7 +46,7 @@
         },
         "physics": {
             "enabled": true,
-            "gravity": 9.8,
+            "gravity": 0.0,
             "velocityIterations": 10,
             "positionIterations": 8
         },
