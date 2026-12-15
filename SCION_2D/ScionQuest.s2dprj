@@ -7,10 +7,10 @@
         "project_name": "ScionQuest",
         "main_lua_script": "scripts\\main.lua",
         "file_icon": "",
-        "game_type": "No Type",
-        "copyright": "",
+        "game_type": "Top Down",
+        "copyright": "Copyright @ Jadeite Games Studios 2026 All Rights Reserved",
         "version": "1.0.0.0",
-        "description": "",
+        "description": "A fun top down 2D adventure game inspired by Zelda NES",
         "default_scene": "overworld",
         "assets": {
             "textures": [

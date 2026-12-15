@@ -1,6 +1,9 @@
 -- Script List File
 -- WARNING - THIS FILE IS EDITOR GENERATED!
 -- DO NOT CHANGE UNLESS YOU KNOW WHAT YOU ARE DOING.
+-- 
 
-ScriptList = {
+
+ScriptList = { 
+	"scripts\\utilities\\ActorUtils.lua", 
 }

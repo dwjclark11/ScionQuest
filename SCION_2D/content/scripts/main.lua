@@ -6,6 +6,65 @@
 -- The engine looks for these three functions.
 -- Please add your code inside of the init, update, and render functions as needed.
 
+local DIRECTIONS <const> = { "up", "down", "left", "right"}
+
+-- Map of various actions to keys
+local KEY_MAP <const> = 
+{
+	up		= { KEY_W, KEY_UP },
+	down	= { KEY_S, KEY_DOWN },
+	left	= { KEY_A, KEY_LEFT },
+	right	= { KEY_D, KEY_RIGHT },
+	-- Add more key bindings for different actions
+}
+
+local FACING_VECTORS <const> = 
+{
+	up		= { x = 0.0, y = -1.0 },
+	down	= { x = 0.0, y = 1.0 },
+	left	= { x = -1.0, y = 0.0 },
+	right	= { x = 1.0, y = 0.0 },
+}
+
+local FACING_ROWS <const> = { up = 2, down = 0, left = 3, right = 1 }
+local WALK_FRAME_RATE <const> = 10
+local speed <const> = 500
+
+local lastDirection = "down"
+local walkTime = 0
+
+function UpdatePlayer(player, dt)
+	
+	-- Always stop the player if nothing is pressed
+	ActorUtils.MoveActor(player, 0, 0)
+
+	local pressed = false
+	for _, direction in ipairs(DIRECTIONS) do 
+		for _, key in ipairs(KEY_MAP[direction]) do
+			if Keyboard.pressed(key) then
+				pressed = true
+				lastDirection = direction
+				break
+			end
+		end
+
+		if pressed then
+			break
+		end
+	end
+
+	if pressed then
+		local vector = FACING_VECTORS[lastDirection]
+		ActorUtils.MoveActor(player, vector.x * speed * dt, vector.y * speed * dt)
+		walkTime = walkTime + dt
+		local frame = math.floor(walkTime * WALK_FRAME_RATE) % 4
+		ActorUtils.SetFrame(player, frame, FACING_ROWS[lastDirection])
+	else
+		walkTime = 0
+		ActorUtils.SetFrame(player, 0, FACING_ROWS[lastDirection])
+	end
+end
+
 main = { 
 	[1] = { 
 		init = function()
@@ -21,21 +80,8 @@ main = {
 	}, 
 	[2] = { 
 		update = function() 
-
-			local physics = gPlayerEnt:getComponent(PhysicsComp)
-
-			physics:setLinearVelocity(vec2(0, 0))
-
-			if Keyboard.pressed(KEY_W) then
-				physics:setLinearVelocity(vec2(0, -10))
-			elseif Keyboard.pressed(KEY_S) then
-				physics:setLinearVelocity(vec2(0, 10))
-			elseif Keyboard.pressed(KEY_A) then
-				physics:setLinearVelocity(vec2(-10, 0))
-			elseif Keyboard.pressed(KEY_D) then
-				physics:setLinearVelocity(vec2(10, 0))
-			end
-
+			local dt = S2D_DeltaTime()
+			UpdatePlayer(gPlayerEnt, dt)
 			gFollowCamera:update()
 		end
 	}, 

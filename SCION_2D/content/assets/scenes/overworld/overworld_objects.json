@@ -30,7 +30,7 @@
                     "layer": 2,
                     "sTexture": "objects",
                     "uvs": {
-                        "u": 0.00094,
+                        "u": 0.00092,
                         "v": 0.00156,
                         "uvWidth": 0.0284,
                         "uvHeight": 0.04687
@@ -133,9 +133,9 @@
                     "layer": 3,
                     "sTexture": "character",
                     "uvs": {
-                        "u": 0.00183,
-                        "v": 0.00195,
-                        "uvWidth": 0.05514,
+                        "u": 0.00182,
+                        "v": 0.00193,
+                        "uvWidth": 0.05513,
                         "uvHeight": 0.12109
                     },
                     "color": {
