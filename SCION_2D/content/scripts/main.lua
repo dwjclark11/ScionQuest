@@ -15,26 +15,58 @@ local KEY_MAP <const> =
 	down	= { KEY_S, KEY_DOWN },
 	left	= { KEY_A, KEY_LEFT },
 	right	= { KEY_D, KEY_RIGHT },
+	attack	= { KEY_SPACE, KEY_J },
 	-- Add more key bindings for different actions
 }
 
-local FACING_VECTORS <const> = 
+local SWING_DATA <const> = 
 {
-	up		= { x = 0.0, y = -1.0 },
-	down	= { x = 0.0, y = 1.0 },
-	left	= { x = -1.0, y = 0.0 },
-	right	= { x = 1.0, y = 0.0 },
+	up = 
+	{
+		{ body = { x = 0, y = 5 }, hand = {}, reach = {} },
+		{ body = { x = 1, y = 5 }, hand = {}, reach = {} },
+		{ body = { x = 2, y = 5 }, hand = {}, reach = {} },
+		{ body = { x = 3, y = 5 }, hand = {}, reach = {} }
+	},
+	down = 
+	{
+		{ body = { x = 0, y = 4 }, hand = {}, reach = {} },
+		{ body = { x = 1, y = 4 }, hand = {}, reach = {} },
+		{ body = { x = 2, y = 4 }, hand = {}, reach = {} },
+		{ body = { x = 3, y = 4 }, hand = {}, reach = {} }
+	},
+	left = 
+	{
+		{ body = { x = 0, y = 7 }, hand = {}, reach = {} },
+		{ body = { x = 1, y = 7 }, hand = {}, reach = {} },
+		{ body = { x = 2, y = 7 }, hand = {}, reach = {} },
+		{ body = { x = 3, y = 7 }, hand = {}, reach = {} }
+	},
+	right = 
+	{
+		{ body = { x = 0, y = 6 }, hand = {}, reach = {} },
+		{ body = { x = 1, y = 6 }, hand = {}, reach = {} },
+		{ body = { x = 2, y = 6 }, hand = {}, reach = {} },
+		{ body = { x = 3, y = 6 }, hand = {}, reach = {} }
+	}
 }
 
+-- Walking Variables
 local FACING_ROWS <const> = { up = 2, down = 0, left = 3, right = 1 }
 local WALK_FRAME_RATE <const> = 10
+local WALK_FRAME_COUNT <const> = 4
 local speed <const> = 500
-
 local lastDirection = "down"
 local walkTime = 0
 
-function UpdatePlayer(player, dt)
-	
+-- Attack Variables
+local ATTACK_DURATION <const> = 0.25
+local ATTACK_FRAME_COUNT <const> = 4
+local attackTime = 0
+local bAttacking = false
+
+
+function UpdateNormal(player, dt)
 	-- Always stop the player if nothing is pressed
 	ActorUtils.MoveActor(player, 0, 0)
 
@@ -54,14 +86,66 @@ function UpdatePlayer(player, dt)
 	end
 
 	if pressed then
-		local vector = FACING_VECTORS[lastDirection]
+		local vector = ActorUtils.FACING_VECTORS[lastDirection]
 		ActorUtils.MoveActor(player, vector.x * speed * dt, vector.y * speed * dt)
 		walkTime = walkTime + dt
-		local frame = math.floor(walkTime * WALK_FRAME_RATE) % 4
+		local frame = math.floor(walkTime * WALK_FRAME_RATE) % WALK_FRAME_COUNT
 		ActorUtils.SetFrame(player, frame, FACING_ROWS[lastDirection])
 	else
 		walkTime = 0
 		ActorUtils.SetFrame(player, 0, FACING_ROWS[lastDirection])
+	end
+
+	for _, key in ipairs(KEY_MAP["attack"]) do
+		if Keyboard.justPressed(key) then
+			bAttacking = true
+
+			local step = SWING_DATA[lastDirection][1]
+			local sprite = player:getComponent(Sprite)
+			sprite.width = 32
+			sprite.height = 32
+			sprite.renderOffset.x = -8
+			ActorUtils.SetFrame(player, step.body.x, step.body.y)
+			
+			S2D_log("Started Attack")
+			break
+		end
+	end
+end
+
+function UpdateAttack(player, dt)
+	attackTime = attackTime + dt
+
+	local frameIndex = math.min(
+		ATTACK_FRAME_COUNT, math.floor(attackTime / (ATTACK_DURATION / ATTACK_FRAME_COUNT)) + 1
+	)
+
+	local frame = SWING_DATA[lastDirection][frameIndex]
+	ActorUtils.SetFrame(player, frame.body.x, frame.body.y)
+
+	S2D_log("Running attack animation")
+
+	if attackTime >= ATTACK_DURATION then
+		bAttacking = false
+		attackTime = 0
+
+		local sprite = player:getComponent(Sprite)
+		sprite.width = 16
+		sprite.height = 32
+		sprite.renderOffset.x = 0
+		local facing = FACING_ROWS[lastDirection]
+		ActorUtils.SetFrame(player, 0, facing)
+		
+
+		S2D_log("Finished Attack")
+	end
+end
+
+function UpdatePlayer(player, dt)
+	if bAttacking then
+		UpdateAttack(player, dt)
+	else
+		UpdateNormal(player, dt)
 	end
 end
 

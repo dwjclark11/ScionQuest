@@ -44,6 +44,28 @@
             ],
             "prefabs": []
         },
+        "sprite_layers": [
+            {
+                "layerName": "background",
+                "layer": 0
+            },
+            {
+                "layerName": "object",
+                "layer": 1
+            },
+            {
+                "layerName": "actors",
+                "layer": 2
+            },
+            {
+                "layerName": "player",
+                "layer": 3
+            },
+            {
+                "layerName": "overlays",
+                "layer": 4
+            }
+        ],
         "physics": {
             "enabled": true,
             "gravity": 0.0,

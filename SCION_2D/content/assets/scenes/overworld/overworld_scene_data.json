@@ -1,8 +1,8 @@
 {
     "scene_data": {
         "name": "overworld",
-        "tilemapPath": "overworld\\overworld_tilemap.json",
-        "objectmapPath": "overworld\\overworld_objects.json",
+        "tilemapPath": "overworld\\overworld_tilemap.stm",
+        "objectmapPath": "overworld\\overworld_objects.sgo",
         "defaultMusic": "",
         "canvas": {
             "width": 640,
@@ -19,28 +19,7 @@
                 "y": 0.0
             }
         },
-        "sprite_layers": [
-            {
-                "layerName": "background",
-                "bVisible": true
-            },
-            {
-                "layerName": "object",
-                "bVisible": true
-            },
-            {
-                "layerName": "actors",
-                "bVisible": true
-            },
-            {
-                "layerName": "player",
-                "bVisible": true
-            },
-            {
-                "layerName": "overlays",
-                "bVisible": true
-            }
-        ],
+        "hidden_tile_layers": [],
         "sceneFolders": []
     }
 }

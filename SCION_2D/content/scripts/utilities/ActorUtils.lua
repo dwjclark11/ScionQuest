@@ -1,4 +1,4 @@
--- Copyright @ Jadeite Games Studios 2026
+-- Copyright @ Jadeite Games Studios 2026 All Rights Reserved
 
 ActorUtils = { }
 
@@ -17,3 +17,11 @@ ActorUtils.SetFrame = function(entity, startX, startY)
 		sprite:generateUVs()
 	end
 end
+
+ActorUtils.FACING_VECTORS = 
+{
+	up		= { x = 0.0, y = -1.0 },
+	down	= { x = 0.0, y = 1.0 },
+	left	= { x = -1.0, y = 0.0 },
+	right	= { x = 1.0, y = 0.0 },
+}
