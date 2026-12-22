@@ -62,9 +62,15 @@ local walkTime = 0
 -- Attack Variables
 local ATTACK_DURATION <const> = 0.25
 local ATTACK_FRAME_COUNT <const> = 4
+local ATTACK_HIT_BOX <const> = { width =  16, height = 16 }
+local ATTACK_REACH <const> = 16
+local PLAYER_BODY_SIZE <const> = { width = 16, height = 32 }
+
 local attackTime = 0
 local bAttacking = false
-
+local hitIds = {}
+local hitBox = nil
+local frontRect = nil
 
 function UpdateNormal(player, dt)
 	-- Always stop the player if nothing is pressed
@@ -107,7 +113,13 @@ function UpdateNormal(player, dt)
 			sprite.renderOffset.x = -8
 			ActorUtils.SetFrame(player, step.body.x, step.body.y)
 			
-			S2D_log("Started Attack")
+			-- Set the front Rect
+			frontRect = CombatUtils.GetFrontRect(
+				player, lastDirection, PLAYER_BODY_SIZE, ATTACK_HIT_BOX, ATTACK_REACH 
+			)
+			
+			-- Create hitBox
+			hitBox = CombatUtils.CreateDebugBox(frontRect)
 			break
 		end
 	end
@@ -123,7 +135,11 @@ function UpdateAttack(player, dt)
 	local frame = SWING_DATA[lastDirection][frameIndex]
 	ActorUtils.SetFrame(player, frame.body.x, frame.body.y)
 
-	S2D_log("Running attack animation")
+	local hits = CombatUtils.BoxTrace(player, frontRect, "", hitIds )
+
+	for _, data in pairs(hits) do
+		S2D_log("Hit: tag[%s], group[%s], id[%d]", data.tag, data.group, data.entityID )	
+	end
 
 	if attackTime >= ATTACK_DURATION then
 		bAttacking = false
@@ -136,8 +152,10 @@ function UpdateAttack(player, dt)
 		local facing = FACING_ROWS[lastDirection]
 		ActorUtils.SetFrame(player, 0, facing)
 		
+		hitBox:destroy()
+		hitIds = {}
+		frontRect = nil
 
-		S2D_log("Finished Attack")
 	end
 end
 
