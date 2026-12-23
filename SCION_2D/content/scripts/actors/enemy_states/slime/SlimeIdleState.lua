@@ -7,6 +7,7 @@ local HopFramesPerSecond <const> = 6
 local HopFrameCount <const> = 4
 local WanderTime <const> = 1.5
 local WanderSpeedScale <const> = 0.4
+local SightRange <const> = 64
 
 function SlimeIdleState:Init(params)
 	params = params or {}
@@ -61,5 +62,9 @@ function SlimeIdleState:OnUpdate(dt)
 	ActorUtils.MoveActor(slime.entity, self.directionX * speed * dt, self.directionY * speed * dt)
 	local frame = math.floor(self.animTime * HopFramesPerSecond) % HopFrameCount
 	ActorUtils.SetFrame(slime.entity, frame, 0)
+
+	if slime:DistanceToPlayer() < SightRange then
+		slime:ChangeState("chase")
+	end
 end
 

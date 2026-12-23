@@ -9,6 +9,7 @@ function Slime:Init(params)
 	params = params or {}
 	Enemy.Init(self, { entity = params.entity, health = 3, speed = 150 })
 	self.machine:addState(SlimeIdleState:Create({ slime = self }):GetState())
+	self.machine:addState(SlimeChaseState:Create({ slime = self }):GetState())
 	self:ChangeState("idle")
 end
 

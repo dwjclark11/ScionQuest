@@ -12,3 +12,7 @@ end
 function Enemy:Update(dt)
 	self.machine:update(dt)
 end
+
+function Enemy:DistanceToPlayer()
+	return self:DistanceTo(gPlayer)
+end

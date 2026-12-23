@@ -47,6 +47,16 @@ ActorUtils.TeleportActor = function(entity, centerX, centerY)
 	physics:setLinearVelocity(vec2(0, 0))
 end
 
+ActorUtils.GetDirection = function(fromX, fromY, toX, toY)
+	local deltaX = toX - fromX
+	local deltaY = toY - fromY
+	local distance = math.sqrt(deltaX * deltaX + deltaY * deltaY)
+	if distance < 0.0001 then
+		return 0.0, 1.0, 0.0
+	end
+	return deltaX / distance, deltaY / distance, distance
+end
+
 ActorUtils.SetFrame = function(entity, startX, startY)
 	local sprite = entity:getComponent(Sprite)
 	assert(sprite, "ActorUtils.SetFrame - Actor does not have a sprite component.")
