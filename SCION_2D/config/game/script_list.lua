@@ -13,4 +13,6 @@ ScriptList = {
 	"scripts\\actors\\player_states\\PlayerAttackState.lua", 
 	"scripts\\actors\\Actor.lua", 
 	"scripts\\actors\\Player.lua", 
+	"scripts\\actors\\Enemy.lua", 
+	"scripts\\actors\\Slime.lua", 
 }

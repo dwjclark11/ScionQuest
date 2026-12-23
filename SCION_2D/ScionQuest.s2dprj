@@ -31,6 +31,24 @@
                     "path": "assets\\textures\\objects.png",
                     "bPixelArt": true,
                     "bTilemap": false
+                },
+                {
+                    "name": "green_slime",
+                    "path": "assets\\textures\\green_slime.png",
+                    "bPixelArt": true,
+                    "bTilemap": false
+                },
+                {
+                    "name": "enemy_puff",
+                    "path": "assets\\textures\\enemy_puff.png",
+                    "bPixelArt": true,
+                    "bTilemap": false
+                },
+                {
+                    "name": "log",
+                    "path": "assets\\textures\\log.png",
+                    "bPixelArt": true,
+                    "bTilemap": false
                 }
             ],
             "soundfx": [],
