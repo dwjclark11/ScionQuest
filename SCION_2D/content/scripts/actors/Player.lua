@@ -1,13 +1,13 @@
 --[[
 Copyright @ Jadeite Games Studios 2026 All Rights Reserved
 --]]
-Player = S2D_Class("Player")
+Player = S2D_Class("Player", Actor)
 
 Player.FACING_ROWS = { up = 2, down = 0, left = 3, right = 1 }
 
 function Player:Init(params)
 	params = params or {}
-	self.entity = params.entity
+	Actor.Init(self, { entity = params.entity, team = "player" })
 	self.speed = params.speed or 500
 	self.facing = "down"
 	self.machine = StateMachine()
