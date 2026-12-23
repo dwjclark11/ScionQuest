@@ -1,11 +1,50 @@
 -- Copyright @ Jadeite Games Studios 2026 All Rights Reserved
 
 ActorUtils = { }
-                      
+               
+ActorUtils.CreateUISprite = function(texture, width, height, startX, startY, layer, positionX, positionY, scale)
+	local entity = Entity("", "")
+	local factor = scale or 1
+	entity:addComponent(Transform(vec2(positionX, positionY), vec2(factor, factor), 0))
+	local sprite = entity:addComponent(Sprite(texture, width, height, startX, startY, layer))
+	sprite:generateUVs()
+	entity:addComponent(UIComp())
+	return entity
+end
+
+ActorUtils.CreateWorldSprite = function(texture, width, height, startX, startY, layer, positionX, positionY, scale)
+	local entity = Entity("", "")
+	local factor = scale or 1
+	entity:addComponent(Transform(vec2(positionX, positionY), vec2(factor, factor), 0))
+	local sprite = entity:addComponent(Sprite(texture, width, height, startX, startY, layer))
+	sprite:generateUVs()
+	return entity
+end
+
+ActorUtils.SetTint = function(entity, red, green, blue, alpha)
+	entity:getComponent(Sprite).color = Color(red, green, blue, alpha or 255)
+end
+
+ActorUtils.MoveEntity = function(entity, positionX, positionY)
+	entity:getComponent(Transform).position = vec2(positionX, positionY)
+end
+
 ActorUtils.MoveActor = function(entity, velx, vely)
 	local physics = entity:getComponent(PhysicsComp)
 	assert(physics, "ActorUtils.MoveActor - Actor does not have a physics component.")
 	physics:setLinearVelocity(vec2(velx, vely))
+end
+
+ActorUtils.StopActor = function(entity)
+	ActorUtils.MoveActor(entity, 0.0, 0.0)
+end
+
+ActorUtils.TeleportActor = function(entity, centerX, centerY)
+	local physics = entity:getComponent(PhysicsComp)
+	physics:setTransform(vec2(centerX, centerY))
+	-- We need to do this after a teleport because, setting Transform
+	-- directly in Box2D can break physics for that body for that step.
+	physics:setLinearVelocity(vec2(0, 0))
 end
 
 ActorUtils.SetFrame = function(entity, startX, startY)
@@ -16,6 +55,15 @@ ActorUtils.SetFrame = function(entity, startX, startY)
 		sprite.startY = startY
 		sprite:generateUVs()
 	end
+end
+
+ActorUtils.SetSpriteSize = function(entity, width, offsetX, startX, startY)
+	local sprite = entity:getComponent(Sprite)
+	sprite.width = width
+	sprite.renderOffset.x = offsetX
+	sprite.startX = startX
+	sprite.startY = startY
+	sprite:generateUVs()
 end
 
 ActorUtils.DIRECTIONS = { "up", "down", "left", "right"}

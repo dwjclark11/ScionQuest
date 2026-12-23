@@ -8,4 +8,5 @@ ScriptList = {
 	"scripts\\utilities\\ActorUtils.lua", 
 	"scripts\\utilities\\CombatUtils.lua", 
 	"scripts\\utilities\\Input.lua", 
+	"scripts\\actors\\Player.lua", 
 }

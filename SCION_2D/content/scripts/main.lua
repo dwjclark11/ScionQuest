@@ -6,162 +6,22 @@
 -- The engine looks for these three functions.
 -- Please add your code inside of the init, update, and render functions as needed.
 
-local SWING_DATA <const> = 
-{
-	up = 
-	{
-		{ body = { x = 0, y = 5 }, hand = {}, reach = {} },
-		{ body = { x = 1, y = 5 }, hand = {}, reach = {} },
-		{ body = { x = 2, y = 5 }, hand = {}, reach = {} },
-		{ body = { x = 3, y = 5 }, hand = {}, reach = {} }
-	},
-	down = 
-	{
-		{ body = { x = 0, y = 4 }, hand = {}, reach = {} },
-		{ body = { x = 1, y = 4 }, hand = {}, reach = {} },
-		{ body = { x = 2, y = 4 }, hand = {}, reach = {} },
-		{ body = { x = 3, y = 4 }, hand = {}, reach = {} }
-	},
-	left = 
-	{
-		{ body = { x = 0, y = 7 }, hand = {}, reach = {} },
-		{ body = { x = 1, y = 7 }, hand = {}, reach = {} },
-		{ body = { x = 2, y = 7 }, hand = {}, reach = {} },
-		{ body = { x = 3, y = 7 }, hand = {}, reach = {} }
-	},
-	right = 
-	{
-		{ body = { x = 0, y = 6 }, hand = {}, reach = {} },
-		{ body = { x = 1, y = 6 }, hand = {}, reach = {} },
-		{ body = { x = 2, y = 6 }, hand = {}, reach = {} },
-		{ body = { x = 3, y = 6 }, hand = {}, reach = {} }
-	}
-}
-
--- Walking Variables
-local FACING_ROWS <const> = { up = 2, down = 0, left = 3, right = 1 }
-local WALK_FRAME_RATE <const> = 10
-local WALK_FRAME_COUNT <const> = 4
-local speed <const> = 500
-local lastDirection = "down"
-local walkTime = 0
-
--- Attack Variables
-local ATTACK_DURATION <const> = 0.25
-local ATTACK_FRAME_COUNT <const> = 4
-local ATTACK_HIT_BOX <const> = { width =  16, height = 16 }
-local ATTACK_REACH <const> = 16
-local PLAYER_BODY_SIZE <const> = { width = 16, height = 32 }
-
-local attackTime = 0
-local bAttacking = false
-local hitIds = {}
-local hitBox = nil
-local frontRect = nil
-
-function UpdateNormal(player, dt)
-	-- Always stop the player if nothing is pressed
-	ActorUtils.MoveActor(player, 0, 0)
-
-	local pressed = false
-	for _, direction in ipairs(ActorUtils.DIRECTIONS) do 
-		if Input.Held(direction) then
-			lastDirection = direction
-			pressed = true
-			break
-		end
-	end
-
-	if pressed then
-		local vector = ActorUtils.FACING_VECTORS[lastDirection]
-		ActorUtils.MoveActor(player, vector.x * speed * dt, vector.y * speed * dt)
-		walkTime = walkTime + dt
-		local frame = math.floor(walkTime * WALK_FRAME_RATE) % WALK_FRAME_COUNT
-		ActorUtils.SetFrame(player, frame, FACING_ROWS[lastDirection])
-	else
-		walkTime = 0
-		ActorUtils.SetFrame(player, 0, FACING_ROWS[lastDirection])
-	end
-
-	if Input.Pressed("attack") then
-		bAttacking = true
-		local step = SWING_DATA[lastDirection][1]
-		local sprite = player:getComponent(Sprite)
-		sprite.width = 32
-		sprite.height = 32
-		sprite.renderOffset.x = -8
-		ActorUtils.SetFrame(player, step.body.x, step.body.y)
-			
-		-- Set the front Rect
-		frontRect = CombatUtils.GetFrontRect(
-			player, lastDirection, PLAYER_BODY_SIZE, ATTACK_HIT_BOX, ATTACK_REACH 
-		)
-			
-		-- Create hitBox
-		hitBox = CombatUtils.CreateDebugBox(frontRect)
-	end
-end
-
-function UpdateAttack(player, dt)
-	attackTime = attackTime + dt
-
-	local frameIndex = math.min(
-		ATTACK_FRAME_COUNT, math.floor(attackTime / (ATTACK_DURATION / ATTACK_FRAME_COUNT)) + 1
-	)
-
-	local frame = SWING_DATA[lastDirection][frameIndex]
-	ActorUtils.SetFrame(player, frame.body.x, frame.body.y)
-
-	local hits = CombatUtils.BoxTrace(player, frontRect, "", hitIds )
-
-	for _, data in pairs(hits) do
-		S2D_log("Hit: tag[%s], group[%s], id[%d]", data.tag, data.group, data.entityID )	
-	end
-
-	if attackTime >= ATTACK_DURATION then
-		bAttacking = false
-		attackTime = 0
-
-		local sprite = player:getComponent(Sprite)
-		sprite.width = 16
-		sprite.height = 32
-		sprite.renderOffset.x = 0
-		local facing = FACING_ROWS[lastDirection]
-		ActorUtils.SetFrame(player, 0, facing)
-		
-		hitBox:destroy()
-		hitIds = {}
-		frontRect = nil
-
-	end
-end
-
-function UpdatePlayer(player, dt)
-	if bAttacking then
-		UpdateAttack(player, dt)
-	else
-		UpdateNormal(player, dt)
-	end
-end
-
 main = { 
 	[1] = { 
 		init = function()
 			local reg = Registry()
-			gPlayerEnt = reg:findEntityByTag("Player")
-
-			if gPlayerEnt then
-				S2D_log( "Created Player: Tag[%s] Id[%d]", gPlayerEnt:name(), gPlayerEnt:id() )
-			end
-
-			gFollowCamera = FollowCamera( FollowCamParams({ scale = 2.0 }), gPlayerEnt )
+			local playerEntity = reg:findEntityByTag("Player")
+			gPlayer = Player:Create({ entity = playerEntity })
+			gFollowCamera = FollowCamera(FollowCamParams({ scale = 2.0 }), playerEntity )
+			S2D_EnableCollisionRendering()
+			S2D_log("Created Player: %d", playerEntity:id())
 		end
 	}, 
 	[2] = { 
 		update = function() 
-			Input.Poll() -- This will ensure that our gamepad is always connected, if not, set to nil
+			Input.Poll()
 			local dt = S2D_DeltaTime()
-			UpdatePlayer(gPlayerEnt, dt)
+			gPlayer:Update(dt)
 			gFollowCamera:update()
 		end
 	}, 
