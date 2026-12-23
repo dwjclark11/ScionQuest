@@ -99,3 +99,14 @@ World.Load = function()
 		World.Add(World.factories[item.kind](Entity(item.id)))
 	end
 end
+
+World.TraceActors = function(entity, rect, hitIds)
+	local actors = {}
+	for _, data in ipairs(CombatUtils.BoxTrace(entity, rect, nil, hitIds)) do
+		local actor = World.byId[data.entityID]
+		if actor and not actor.bRemoved then
+			actors[#actors + 1] = actor
+		end
+	end
+	return actors
+end
