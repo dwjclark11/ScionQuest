@@ -6,19 +6,6 @@
 -- The engine looks for these three functions.
 -- Please add your code inside of the init, update, and render functions as needed.
 
-local DIRECTIONS <const> = { "up", "down", "left", "right"}
-
--- Map of various actions to keys
-local KEY_MAP <const> = 
-{
-	up		= { KEY_W, KEY_UP },
-	down	= { KEY_S, KEY_DOWN },
-	left	= { KEY_A, KEY_LEFT },
-	right	= { KEY_D, KEY_RIGHT },
-	attack	= { KEY_SPACE, KEY_J },
-	-- Add more key bindings for different actions
-}
-
 local SWING_DATA <const> = 
 {
 	up = 
@@ -77,16 +64,10 @@ function UpdateNormal(player, dt)
 	ActorUtils.MoveActor(player, 0, 0)
 
 	local pressed = false
-	for _, direction in ipairs(DIRECTIONS) do 
-		for _, key in ipairs(KEY_MAP[direction]) do
-			if Keyboard.pressed(key) then
-				pressed = true
-				lastDirection = direction
-				break
-			end
-		end
-
-		if pressed then
+	for _, direction in ipairs(ActorUtils.DIRECTIONS) do 
+		if Input.Held(direction) then
+			lastDirection = direction
+			pressed = true
 			break
 		end
 	end
@@ -102,26 +83,22 @@ function UpdateNormal(player, dt)
 		ActorUtils.SetFrame(player, 0, FACING_ROWS[lastDirection])
 	end
 
-	for _, key in ipairs(KEY_MAP["attack"]) do
-		if Keyboard.justPressed(key) then
-			bAttacking = true
-
-			local step = SWING_DATA[lastDirection][1]
-			local sprite = player:getComponent(Sprite)
-			sprite.width = 32
-			sprite.height = 32
-			sprite.renderOffset.x = -8
-			ActorUtils.SetFrame(player, step.body.x, step.body.y)
+	if Input.Pressed("attack") then
+		bAttacking = true
+		local step = SWING_DATA[lastDirection][1]
+		local sprite = player:getComponent(Sprite)
+		sprite.width = 32
+		sprite.height = 32
+		sprite.renderOffset.x = -8
+		ActorUtils.SetFrame(player, step.body.x, step.body.y)
 			
-			-- Set the front Rect
-			frontRect = CombatUtils.GetFrontRect(
-				player, lastDirection, PLAYER_BODY_SIZE, ATTACK_HIT_BOX, ATTACK_REACH 
-			)
+		-- Set the front Rect
+		frontRect = CombatUtils.GetFrontRect(
+			player, lastDirection, PLAYER_BODY_SIZE, ATTACK_HIT_BOX, ATTACK_REACH 
+		)
 			
-			-- Create hitBox
-			hitBox = CombatUtils.CreateDebugBox(frontRect)
-			break
-		end
+		-- Create hitBox
+		hitBox = CombatUtils.CreateDebugBox(frontRect)
 	end
 end
 
@@ -182,6 +159,7 @@ main = {
 	}, 
 	[2] = { 
 		update = function() 
+			Input.Poll() -- This will ensure that our gamepad is always connected, if not, set to nil
 			local dt = S2D_DeltaTime()
 			UpdatePlayer(gPlayerEnt, dt)
 			gFollowCamera:update()

@@ -1,7 +1,7 @@
 -- Copyright @ Jadeite Games Studios 2026 All Rights Reserved
 
 ActorUtils = { }
-
+                      
 ActorUtils.MoveActor = function(entity, velx, vely)
 	local physics = entity:getComponent(PhysicsComp)
 	assert(physics, "ActorUtils.MoveActor - Actor does not have a physics component.")
@@ -17,6 +17,8 @@ ActorUtils.SetFrame = function(entity, startX, startY)
 		sprite:generateUVs()
 	end
 end
+
+ActorUtils.DIRECTIONS = { "up", "down", "left", "right"}
 
 ActorUtils.FACING_VECTORS = 
 {
