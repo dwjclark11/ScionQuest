@@ -10,12 +10,14 @@ main = {
 	[1] = { 
 		init = function()
 			local reg = Registry()
-			local playerEntity = reg:findEntityByTag("Player")
-			gPlayer = Player:Create({ entity = playerEntity })
-			World.Add(gPlayer)
-			gFollowCamera = FollowCamera(FollowCamParams({ scale = 2.0 }), playerEntity )
+			World.RegisterFactory("Player", function(entity)
+				gPlayer = Player:Create({ entity = entity })
+				return gPlayer
+			end)
+			World.Load()
+			gFollowCamera = FollowCamera(FollowCamParams({ scale = 2.0 }), gPlayer.entity )
 			S2D_EnableCollisionRendering()
-			S2D_log("Created Player: %d", playerEntity:id())
+			S2D_log("Created Player: %d", gPlayer.entity:id())
 		end
 	}, 
 	[2] = { 

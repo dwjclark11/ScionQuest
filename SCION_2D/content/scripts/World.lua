@@ -9,6 +9,7 @@ World = {}
 World.actors = {}
 World.pending = {}
 World.byId = {}
+World.factories = {}
 
 -- Adds the actor to the pending world to be added in the update
 World.Add = function(actor)
@@ -69,4 +70,32 @@ World.Clear = function()
 	World.actors = {}
 	World.pending = {}
 	World.byId = {}
+end
+
+-- Registers the function that builds an actor for entities with this name
+World.RegisterFactory = function(kind, factory)
+	World.factories[kind] = factory
+end
+
+-- Strips the editor suffix, so Slime_2 becomes Slime
+local function KindFromName(name)
+	return string.match(name, "^%a+")
+end
+
+-- Builds an actor for every scene entity that has a registered factory
+World.Load = function()
+	-- Collect first, create later, so the registry is not changed mid-loop
+	local found = {}
+	Registry():getEntities(Transform):for_each(
+		function(entity)
+			local kind = KindFromName(entity:name())
+			if kind and World.factories[kind] then
+				found[#found + 1] = { id = entity:id(), kind = kind }
+			end
+		end
+	)
+
+	for _, item in ipairs(found) do
+		World.Add(World.factories[item.kind](Entity(item.id)))
+	end
 end
