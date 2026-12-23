@@ -62,8 +62,11 @@ function PlayerAttackState:GetHitRect()
 end
 
 function PlayerAttackState:TraceHits(rect)
-	for _, data in ipairs(CombatUtils.BoxTrace(self.player.entity, rect, nil, self.hitIds)) do
-		S2D_log("Hit entity: %d - Tag [%s] - Group [%s]", data.entityID, data.tag, data.group)
+	local player = self.player
+	for _, actor in ipairs(World.TraceActors(player.entity, rect, self.hitIds)) do
+		if actor.team ~= player.team then
+			S2D_log("Sword hit actor: %s", actor.name)
+		end
 	end
 end
 
