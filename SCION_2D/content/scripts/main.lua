@@ -12,6 +12,7 @@ main = {
 			local reg = Registry()
 			local playerEntity = reg:findEntityByTag("Player")
 			gPlayer = Player:Create({ entity = playerEntity })
+			World.Add(gPlayer)
 			gFollowCamera = FollowCamera(FollowCamParams({ scale = 2.0 }), playerEntity )
 			S2D_EnableCollisionRendering()
 			S2D_log("Created Player: %d", playerEntity:id())
@@ -21,7 +22,7 @@ main = {
 		update = function() 
 			Input.Poll()
 			local dt = S2D_DeltaTime()
-			gPlayer:Update(dt)
+			World.Update(dt)
 			gFollowCamera:update()
 		end
 	}, 
