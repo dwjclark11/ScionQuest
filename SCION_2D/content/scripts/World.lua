@@ -1,16 +1,72 @@
 --[[
 Copyright @ Jadeite Games Studios 2026 All Rights Reserved
 --]]
+
+-- World owns every actor, updates them each frame
+-- defers add/remove so the list is never changed mid-loop
 World = {}
 
 World.actors = {}
+World.pending = {}
+World.byId = {}
 
+-- Adds the actor to the pending world to be added in the update
 World.Add = function(actor)
-	World.actors[#World.actors + 1] = actor
+	World.byId[actor.id] = actor
+	World.pending[#World.pending + 1] = actor
 end
 
-World.Update = function(dt)
+-- Set the actors remove flag so it can be removed during the sweep
+World.Remove = function(actor)
+	actor.bRemoved = true
+end
+
+-- Get the actor based on it's entityID directly
+World.Get = function(entityId)
+	return World.byId[entityId]
+end
+
+-- Removes all actors that have their bRemoved flag set and recreates alive actors table
+World.Sweep = function()
+	local alive = {}
 	for _, actor in ipairs(World.actors) do
-		actor:Update(dt)
+		if actor.bRemoved then
+			World.byId[actor.id] = nil
+			actor:OnRemove()
+		else
+			alive[#alive + 1] = actor
+		end
 	end
+
+	World.actors = alive
+end
+
+-- Adds pending actors to the world and then updates all of the actors that are not
+-- pending removal
+World.Update = function(dt)
+	for _, actor in ipairs(World.pending) do
+		World.actors[#World.actors + 1] = actor
+	end
+	World.pending = {}
+
+	for _, actor in ipairs(World.actors) do
+		if not actor.bRemoved then
+			actor:Update(dt)
+		end
+	end
+
+	World.Sweep()
+end
+
+-- Clears all live actors and pending actors
+World.Clear = function()
+	for _, actor in ipairs(World.actors) do
+		actor:OnRemove()
+	end
+	for _, actor in ipairs(World.pending) do
+		actor:OnRemove()
+	end
+	World.actors = {}
+	World.pending = {}
+	World.byId = {}
 end
