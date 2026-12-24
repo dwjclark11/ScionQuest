@@ -9,11 +9,13 @@ Player.InvulnerableDuration = 1.0
 
 function Player:Init(params)
 	params = params or {}
-	Actor.Init(self, { entity = params.entity, team = "player" })
+	Actor.Init(self, { entity = params.entity, team = "player", health = 6 })
 	self.speed = params.speed or 500
 	self.facing = "down"
 	self.machine:addState(PlayerWalkState:Create({ player = self }):GetState())
 	self.machine:addState(PlayerAttackState:Create({ player = self }):GetState())
+	self.machine:addState(HurtState:Create({ actor = self }):GetState())
+	self.defaultState = "walk"
 	self.machine:changeState("walk")
 end
 

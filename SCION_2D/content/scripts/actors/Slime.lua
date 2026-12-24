@@ -13,6 +13,8 @@ function Slime:Init(params)
 	self.contactTimer = 0
 	self.machine:addState(SlimeIdleState:Create({ slime = self }):GetState())
 	self.machine:addState(SlimeChaseState:Create({ slime = self }):GetState())
+	self.machine:addState(HurtState:Create({ actor = self }):GetState())
+	self.defaultState = "idle"
 	self:ChangeState("idle")
 end
 

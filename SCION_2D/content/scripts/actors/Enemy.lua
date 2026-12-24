@@ -7,7 +7,7 @@ Enemy.InvulnerableDuration = 0.4
 
 function Enemy:Init(params)
 	params = params or {}
-	Actor.Init(self, { entity = params.entity, team = "enemy" })
+	Actor.Init(self, { entity = params.entity, team = "enemy", health = params.health })
 	self.speed = params.speed or 150
 end
 

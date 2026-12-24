@@ -68,6 +68,7 @@ function Actor:TakeDamage(amount, sourceX, sourceY)
 		S2D_log("%s died", self.name)
 	else
 		self.invulnerableTime = self.InvulnerableDuration
+		self:ChangeState("hurt")
 	end
 
 	return true
