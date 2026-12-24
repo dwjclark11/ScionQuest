@@ -5,6 +5,7 @@ Player = S2D_Class("Player", Actor)
 
 Player.FACING_ROWS = { up = 2, down = 0, left = 3, right = 1 }
 Player.Body = { x = 0, y = 0, width = 16, height = 32 }
+Player.InvulnerableDuration = 1.0
 
 function Player:Init(params)
 	params = params or {}
@@ -22,4 +23,5 @@ end
 
 function Player:Update(dt)
 	self.machine:update(dt)
+	self:UpdateTimers(dt)
 end

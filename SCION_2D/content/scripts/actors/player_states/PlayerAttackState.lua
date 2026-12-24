@@ -9,6 +9,8 @@ local ATTACK_HIT_BOX <const> = { width =  16, height = 16 }
 local ATTACK_REACH <const> = 16
 local PLAYER_BODY_SIZE <const> = { width = 16, height = 32 }
 
+local Damage <const> = 1
+
 local SWING_DATA <const> = 
 {
 	up = 
@@ -65,14 +67,15 @@ function PlayerAttackState:TraceHits(rect)
 	local player = self.player
 	for _, actor in ipairs(World.TraceActors(player.entity, rect, self.hitIds)) do
 		if actor.team ~= player.team then
-			S2D_log("Sword hit actor: %s", actor.name)
+			local x, y = player:GetCenter()
+			actor:TakeDamage(Damage, x, y)
 		end
 	end
 end
 
 function PlayerAttackState:OnEnter()
 	local player = self.player
-	self.attackTime = 0
+	self.attackTime = 0 
 	self.hitIds = {}
 	ActorUtils.StopActor(player.entity)
 	local step = SWING_DATA[player.facing][1]

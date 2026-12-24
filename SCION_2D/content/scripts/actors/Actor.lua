@@ -4,6 +4,7 @@ Copyright @ Jadeite Games Studios 2026 All Rights Reserved
 Actor = S2D_Class("Actor")
 
 Actor.Body = { x = 0, y = 0, width = 16, height = 16 }
+Actor.InvulnerableDuration = 0.5
 
 function Actor:Init(params)
 	params = params or {}
@@ -12,6 +13,10 @@ function Actor:Init(params)
 	self.name = self.entity:name()
 	self.team = params.team or "none"
 	self.bRemoved = false
+	self.maxHealth = params.health or 1
+	self.health = self.maxHealth
+	self.bDead = false
+	self.invulnerableTime = 0
 	self.machine = StateMachine()
 end
 
@@ -42,6 +47,30 @@ function Actor:ChangeState(name)
 end
 
 function Actor:Update(dt)
+end
+
+function Actor:UpdateTimers(dt)
+	self.invulnerableTime = math.max(0, self.invulnerableTime - dt)
+end
+
+function Actor:TakeDamage(amount, sourceX, sourceY)
+	if self.bDead or self.invulnerableTime > 0 then
+		return false
+	end
+
+	self.health = math.max(0, self.health - amount)
+	self.hurtFromX = sourceX
+	self.hurtFromY = sourceY
+	S2D_log("%s health: %d / %d", self.name, self.health, self.maxHealth)
+
+	if self.health == 0 then
+		self.bDead = true
+		S2D_log("%s died", self.name)
+	else
+		self.invulnerableTime = self.InvulnerableDuration
+	end
+
+	return true
 end
 
 function Actor:OnRemove()

@@ -24,8 +24,10 @@ function Slime:CheckContact(dt)
 
 	for _, actor in ipairs(World.TraceActors(self.entity, self:GetBodyRect())) do
 		if actor.team == "player" then
-			self.contactTimer = ContactCooldown
-			S2D_log("Slime touched the player")
+			local x, y = self:GetCenter()
+			if actor:TakeDamage(1, x, y) then
+				self.contactTimer = ContactCooldown
+			end
 		end
 	end
 end

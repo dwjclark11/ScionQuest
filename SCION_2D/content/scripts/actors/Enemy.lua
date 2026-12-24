@@ -3,6 +3,8 @@ Copyright @ Jadeite Games Studios 2026 All Rights Reserved
 --]]
 Enemy = S2D_Class("Enemy", Actor)
 
+Enemy.InvulnerableDuration = 0.4
+
 function Enemy:Init(params)
 	params = params or {}
 	Actor.Init(self, { entity = params.entity, team = "enemy" })
@@ -11,6 +13,7 @@ end
 
 function Enemy:Update(dt)
 	self.machine:update(dt)
+	self:UpdateTimers(dt)
 end
 
 function Enemy:DistanceToPlayer()
