@@ -14,6 +14,7 @@ function Slime:Init(params)
 	self.machine:addState(SlimeIdleState:Create({ slime = self }):GetState())
 	self.machine:addState(SlimeChaseState:Create({ slime = self }):GetState())
 	self.machine:addState(HurtState:Create({ actor = self }):GetState())
+	self.machine:addState(DeadState:Create({ actor = self }):GetState())
 	self.defaultState = "idle"
 	self:ChangeState("idle")
 end

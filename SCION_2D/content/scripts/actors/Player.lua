@@ -15,6 +15,7 @@ function Player:Init(params)
 	self.machine:addState(PlayerWalkState:Create({ player = self }):GetState())
 	self.machine:addState(PlayerAttackState:Create({ player = self }):GetState())
 	self.machine:addState(HurtState:Create({ actor = self }):GetState())
+	self.machine:addState(DeadState:Create({ actor = self }):GetState())
 	self.defaultState = "walk"
 	self.machine:changeState("walk")
 end
@@ -26,4 +27,9 @@ end
 function Player:Update(dt)
 	self.machine:update(dt)
 	self:UpdateTimers(dt)
+end
+
+function Player:OnDeath()
+	ActorUtils.SetTint(self.entity, 90, 90, 90, 255)
+	S2D_log("Game over")
 end

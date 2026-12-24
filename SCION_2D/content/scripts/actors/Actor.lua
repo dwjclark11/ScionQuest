@@ -65,13 +65,16 @@ function Actor:TakeDamage(amount, sourceX, sourceY)
 
 	if self.health == 0 then
 		self.bDead = true
-		S2D_log("%s died", self.name)
+		self:ChangeState("dead")
 	else
 		self.invulnerableTime = self.InvulnerableDuration
 		self:ChangeState("hurt")
 	end
 
 	return true
+end
+
+function Actor:OnDeath()
 end
 
 function Actor:OnRemove()

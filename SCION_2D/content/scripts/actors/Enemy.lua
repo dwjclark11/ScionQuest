@@ -19,3 +19,9 @@ end
 function Enemy:DistanceToPlayer()
 	return self:DistanceTo(gPlayer)
 end
+
+function Enemy:OnDeath()
+	local x, y = self:GetCenter()
+	World.Add(Effect:Create({ x = x, y = y }))
+	World.Remove(self)
+end
