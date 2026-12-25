@@ -49,6 +49,18 @@
                     "path": "assets\\textures\\log.png",
                     "bPixelArt": true,
                     "bTilemap": false
+                },
+                {
+                    "name": "hud_icons",
+                    "path": "assets\\textures\\hud_icons.png",
+                    "bPixelArt": true,
+                    "bTilemap": false
+                },
+                {
+                    "name": "shots",
+                    "path": "assets\\textures\\shots.png",
+                    "bPixelArt": true,
+                    "bTilemap": false
                 }
             ],
             "soundfx": [],

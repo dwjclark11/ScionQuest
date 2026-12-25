@@ -27,9 +27,22 @@ end
 function Player:Update(dt)
 	self.machine:update(dt)
 	self:UpdateTimers(dt)
+	self:UpdateBlink()
 end
 
 function Player:OnDeath()
 	ActorUtils.SetTint(self.entity, 90, 90, 90, 255)
 	S2D_log("Game over")
+end
+
+function Player:UpdateBlink()
+	if self.bDead or self.machine:currentState() == "hurt" then
+		return
+	end
+
+	local alpha = 255
+	if self.invulnerableTime > 0 and math.floor(self.invulnerableTime / 0.08) % 2 == 0 then
+		alpha = 90
+	end
+	ActorUtils.SetTint(self.entity, 255, 255, 255, alpha)
 end

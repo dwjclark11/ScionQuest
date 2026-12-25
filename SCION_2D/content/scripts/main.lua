@@ -16,7 +16,8 @@ main = {
 			end)
 			World.Load()
 			gFollowCamera = FollowCamera(FollowCamParams({ scale = 2.0 }), gPlayer.entity )
-			S2D_EnableCollisionRendering()
+			Hud.Create(gPlayer)
+			--S2D_EnableCollisionRendering()
 			S2D_log("Created Player: %d", gPlayer.entity:id())
 		end
 	}, 
