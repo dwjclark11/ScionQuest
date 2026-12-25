@@ -76,6 +76,10 @@ ActorUtils.SetSpriteSize = function(entity, width, offsetX, startX, startY)
 	sprite:generateUVs()
 end
 
+ActorUtils.SetHidden = function(entity, bHidden)
+	entity:getComponent(Sprite).bHidden = bHidden
+end
+
 ActorUtils.DIRECTIONS = { "up", "down", "left", "right"}
 
 ActorUtils.FACING_VECTORS = 

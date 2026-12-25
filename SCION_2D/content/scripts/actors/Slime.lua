@@ -4,6 +4,7 @@ Copyright @ Jadeite Games Studios 2026 All Rights Reserved
 Slime = S2D_Class("Slime", Enemy)
 
 Slime.Body = { x = 8, y = 17, width = 16, height = 12 }
+Slime.Drops = { { kind = "Rupee", chance = 0.4 }, { kind = "Heart", chance = 0.2 } }
 
 local ContactCooldown <const> = 1.0
 
