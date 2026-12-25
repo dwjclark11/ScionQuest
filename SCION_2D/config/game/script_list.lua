@@ -20,6 +20,7 @@ ScriptList = {
 	"scripts\\actors\\Player.lua", 
 	"scripts\\actors\\Enemy.lua", 
 	"scripts\\actors\\Slime.lua", 
+	"scripts\\actors\\Pickup.lua", 
 	"scripts\\ui\\Hud.lua", 
 	"scripts\\Inventory.lua", 
 }

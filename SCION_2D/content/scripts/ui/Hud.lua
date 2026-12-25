@@ -5,6 +5,7 @@ Hud = {}
 
 Hud.hearts = {}
 Hud.builtMaxHealth = 0
+Hud.counters = {}
 
 local Layer <const> = 4
 local Margin <const> = 16
@@ -12,6 +13,8 @@ local HeartScale <const> = 2
 local HeartSpacing <const> = 32
 local HeartsPerRow <const> = 8
 local RowSpacing <const> = 32
+
+local CounterSpacing <const> = 80
 
 function Hud.BuildHearts()
 	local player = Hud.player
@@ -34,9 +37,44 @@ function Hud.ClearHearts()
 	Hud.hearts = {}
 end
 
+local function CreateCounter(frame, x)
+	local counter = { value = -1 }
+	counter.icon = ActorUtils.CreateUISprite("hud_icons", 16, 16, frame, 0, Layer, x, Margin, 2)
+	counter.tens = ActorUtils.CreateUISprite("hud_icons", 8, 16, 0, 1, Layer, x + 40, Margin, 2)
+	counter.ones = ActorUtils.CreateUISprite("hud_icons", 8, 16, 0, 1, Layer, x + 56, Margin, 2)
+	return counter
+end
+
+local function SetCounter(counter, value)
+	if counter.value == value then
+		return
+	end
+
+	counter.value = value
+	local tens = value // 10
+	ActorUtils.SetHidden(counter.tens, tens == 0)
+	ActorUtils.SetFrame(counter.tens, tens, 1)
+	ActorUtils.SetFrame(counter.ones, value % 10, 1)
+end
+
+function Hud.BuildCounters()
+	local left = S2D_WindowWidth() - Margin - 3 * CounterSpacing + 8
+	Hud.counters.rupees = CreateCounter(3, left)
+	Hud.counters.keys = CreateCounter(4, left + CounterSpacing)
+	Hud.counters.bombs = CreateCounter(5, left + CounterSpacing * 2)
+end
+
+function Hud.UpdateCounters()
+	SetCounter(Hud.counters.rupees, Inventory.rupees)
+	SetCounter(Hud.counters.keys, Inventory.keys)
+	SetCounter(Hud.counters.bombs, Inventory.bombs)
+end
+
 Hud.Create = function(player)
 	Hud.player = player
 	Hud.BuildHearts()
+	Hud.BuildCounters()
+	Hud.UpdateCounters()
 end
 
 function Hud.UpdateHearts()
@@ -61,5 +99,6 @@ end
 
 Hud.Update = function()
 	Hud.UpdateHearts()
+	Hud.UpdateCounters()
 end
 
