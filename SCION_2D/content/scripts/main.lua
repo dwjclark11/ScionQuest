@@ -17,7 +17,6 @@ main = {
 			World.Load()
 			gFollowCamera = FollowCamera(FollowCamParams({ scale = 2.0 }), gPlayer.entity )
 			Hud.Create(gPlayer)
-			--S2D_EnableCollisionRendering()
 			S2D_log("Created Player: %d", gPlayer.entity:id())
 		end
 	}, 
@@ -26,7 +25,12 @@ main = {
 			Input.Poll()
 			local dt = S2D_DeltaTime()
 			World.Update(dt)
+			Hud.Update()
 			gFollowCamera:update()
+
+			if Keyboard.justReleased(KEY_P) then
+				gPlayer:AddMaxHealth(2)
+			end
 		end
 	}, 
 	[3] = { 

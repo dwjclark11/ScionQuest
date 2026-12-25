@@ -10,17 +10,56 @@ local Layer <const> = 4
 local Margin <const> = 16
 local HeartScale <const> = 2
 local HeartSpacing <const> = 32
+local HeartsPerRow <const> = 8
+local RowSpacing <const> = 32
 
 function Hud.BuildHearts()
-	local count = math.ceil(Hud.player.maxHealth / 2)
+	local player = Hud.player
+	local count = math.ceil(math.min(player.maxHealth, player.MaxHealthCount) / 2)
 	for index = 1, count do
-		local x = Margin + (index - 1) * HeartSpacing
-		Hud.hearts[index] = ActorUtils.CreateUISprite("hud_icons", 16, 16, 0, 0, Layer, x, Margin, HeartScale)
+		local column = (index - 1) % HeartsPerRow
+		local row = (index - 1) // HeartsPerRow
+		local x = Margin + column * HeartSpacing
+		local y = Margin + row * RowSpacing
+		Hud.hearts[index] = ActorUtils.CreateUISprite("hud_icons", 16, 16, 0, 0, Layer, x, y, HeartScale)
 	end
-	Hud.builtMaxHealth = Hud.player.maxHealth
+
+	Hud.builtMaxHealth = player.maxHealth
+end
+
+function Hud.ClearHearts()
+	for _, heart in ipairs(Hud.hearts) do
+		heart:destroy()
+	end
+	Hud.hearts = {}
 end
 
 Hud.Create = function(player)
 	Hud.player = player
 	Hud.BuildHearts()
 end
+
+function Hud.UpdateHearts()
+	local player = Hud.player
+	if player.maxHealth ~= Hud.builtMaxHealth then
+		Hud.ClearHearts()
+		Hud.BuildHearts()
+	end
+
+	for index, heart in ipairs(Hud.hearts) do
+		local points = player.health - (index - 1) * 2
+		local frame = 2
+		if points >= 2 then
+			frame = 0
+		elseif points == 1 then
+			frame = 1
+		end
+
+		ActorUtils.SetFrame(heart, frame, 0)
+	end
+end
+
+Hud.Update = function()
+	Hud.UpdateHearts()
+end
+

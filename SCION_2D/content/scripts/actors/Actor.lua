@@ -5,6 +5,7 @@ Actor = S2D_Class("Actor")
 
 Actor.Body = { x = 0, y = 0, width = 16, height = 16 }
 Actor.InvulnerableDuration = 0.5
+Actor.MaxHealthCount = math.huge -- No Cap set unless the child class sets it
 
 function Actor:Init(params)
 	params = params or {}
@@ -75,6 +76,21 @@ function Actor:TakeDamage(amount, sourceX, sourceY)
 end
 
 function Actor:OnDeath()
+end
+
+function Actor:Heal(amount)
+	if self.bDead then
+		return false
+	end
+
+	self.health = math.min(self.maxHealth, self.health + amount)
+	S2D_log("%s health: %d / %d", self.name, self.health, self.maxHealth)
+	return true
+end
+
+function Actor:AddMaxHealth(amount)
+	self.maxHealth = math.min(self.MaxHealthCount, self.maxHealth + amount)
+	self.health = self.maxHealth
 end
 
 function Actor:OnRemove()
