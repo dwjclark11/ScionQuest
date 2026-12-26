@@ -8,6 +8,8 @@ Player.Body = { x = 0, y = 0, width = 16, height = 32 }
 Player.InvulnerableDuration = 1.0
 Player.MaxHealthCount = 32
 
+local InteractRange <const> = 26
+
 function Player:Init(params)
 	params = params or {}
 	Actor.Init(self, { entity = params.entity, team = "player", health = 6 })
@@ -46,4 +48,24 @@ function Player:UpdateBlink()
 		alpha = 90
 	end
 	ActorUtils.SetTint(self.entity, 255, 255, 255, alpha)
+end
+
+function Player:TryInteract()
+	local facing = ActorUtils.FACING_VECTORS[self.facing]
+	local x, y = self:GetCenter()
+	
+	for _, actor in ipairs(World.actors) do
+		if actor.bInteractable and not actor.bRemoved then
+			local directionX, directionY, distance = ActorUtils.GetDirection(x, y, actor:GetCenter())
+			local alignment = directionX * facing.x + directionY * facing.y
+			
+			if distance < InteractRange and (distance < 6 or alignment > 0.5) then
+				if actor:OnInteract(self) then
+					return true
+				end
+			end
+		end
+	end
+
+	return false
 end

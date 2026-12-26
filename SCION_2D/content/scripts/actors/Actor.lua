@@ -93,6 +93,10 @@ function Actor:AddMaxHealth(amount)
 	self.health = self.maxHealth
 end
 
+function Actor:OnInteract(player)
+	return false
+end
+
 function Actor:OnRemove()
 	self.entity:destroy()
 end

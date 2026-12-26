@@ -36,6 +36,14 @@ local function CanAddBomb()
 	return Inventory.bombs < Inventory.MaxBombs
 end
 
+local function AddHeartContainer()
+	gPlayer:AddMaxHealth(2)
+end
+
+local function CanAddHeartContainer()
+	return gPlayer.maxHealth < gPlayer.MaxHealthCount
+end
+
 Pickup.Kinds =
 {
 	Heart = { frame = 0, OnCollect = Heal, CanCollect = CanHeal },
@@ -44,6 +52,7 @@ Pickup.Kinds =
 	RupeeRed = { frame = 3, amount = 20, tint = { 255, 110, 110 }, OnCollect = AddRupees },
 	Key = { frame = 4, amount = 1, OnCollect = AddKeys, CanCollect = CanAddKey },
 	Bomb = { frame = 5, amount = 4, OnCollect = AddBombs, CanCollect = CanAddBomb },
+	HeartContainer = { frame = 0, tint = { 255, 210, 90 }, OnCollect = AddHeartContainer, CanCollect = CanAddHeartContainer },
 }
 
 function Pickup:Init(params)
@@ -51,9 +60,10 @@ function Pickup:Init(params)
 	Actor.Init(self, { entity = params.entity, team = "none" })
 	self.kind = params.kind
 	self.def = Pickup.Kinds[self.kind]
-	ActorUtils.SetFrame(self.entity, self.def.frame, 0)
 	self.lifetime = params.lifetime
 	self.age = 0
+
+	ActorUtils.SetFrame(self.entity, self.def.frame, 0)
 
 	if self.def.tint then
 		ActorUtils.SetTint(self.entity, self.def.tint[1], self.def.tint[2], self.def.tint[3], 255)

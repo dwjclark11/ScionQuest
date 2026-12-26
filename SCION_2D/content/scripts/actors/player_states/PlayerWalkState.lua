@@ -57,6 +57,8 @@ function PlayerWalkState:OnUpdate(dt)
 	end
 
 	if Input.Pressed("attack") then
-		player:ChangeState("attack")
+		if not player:TryInteract() then
+			player:ChangeState("attack")
+		end
 	end
 end
