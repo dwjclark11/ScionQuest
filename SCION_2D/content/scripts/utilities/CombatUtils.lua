@@ -58,3 +58,10 @@ CombatUtils.CreateDebugBox = function(rect)
 	entity:addComponent(BoxCollider(rect.width, rect.height, vec2(0, 0)))
 	return entity
 end
+
+CombatUtils.RectsOverlap = function(first, second)
+	return first.x < second.x + second.width
+		and first.x + first.width > second.x
+		and first.y < second.y + second.height
+		and first.y + first.height > second.y
+end
