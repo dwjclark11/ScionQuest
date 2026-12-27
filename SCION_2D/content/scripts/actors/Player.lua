@@ -69,3 +69,12 @@ function Player:TryInteract()
 
 	return false
 end
+
+function Player:UseItem()
+	if not Inventory.UseBomb() then
+		return false
+	end
+
+	Bomb.Place(self)
+	return true
+end

@@ -61,4 +61,8 @@ function PlayerWalkState:OnUpdate(dt)
 			player:ChangeState("attack")
 		end
 	end
+
+	if Input.Pressed("item") then
+		player:UseItem()
+	end
 end

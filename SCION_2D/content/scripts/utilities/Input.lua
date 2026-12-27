@@ -9,6 +9,7 @@ local KEY_MAP <const> =
 	left	= { KEY_A, KEY_LEFT },
 	right	= { KEY_D, KEY_RIGHT },
 	attack	= { KEY_SPACE, KEY_J },
+	item	= { KEY_I, KEY_K },
 	-- Add more key bindings for different actions
 }
 
@@ -19,6 +20,7 @@ local BUTTON_MAP <const> =
 	left	= { DPAD_LEFT },
 	right	= { DPAD_RIGHT },
 	attack	= { GP_BTN_A },
+	item	= { GP_BTN_X },
 }
 
 local STICK_THRESHOLD <const> = 16000

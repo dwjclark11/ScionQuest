@@ -67,6 +67,12 @@
                     "path": "assets\\textures\\shots.png",
                     "bPixelArt": true,
                     "bTilemap": false
+                },
+                {
+                    "name": "bombs",
+                    "path": "assets\\textures\\bombs.png",
+                    "bPixelArt": true,
+                    "bTilemap": false
                 }
             ],
             "soundfx": [],

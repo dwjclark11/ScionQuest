@@ -29,3 +29,12 @@ Inventory.UseKey = function()
 	Inventory.keys = Inventory.keys - 1
 	return true
 end
+
+Inventory.UseBomb = function()
+	if Inventory.bombs <= 0 then
+		return false
+	end
+
+	Inventory.bombs = Inventory.bombs - 1
+	return true
+end
