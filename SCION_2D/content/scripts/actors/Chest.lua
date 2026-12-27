@@ -23,6 +23,9 @@ function Chest:Give()
 	local def = Pickup.Kinds[kind]
 	def.OnCollect(def)
 	S2D_log("The chest gave %s", kind)
+
+	local x, y = self:GetCenter()
+	World.Add(Popup:Create({ kind = kind, x = x, y = y - 12 }))
 end
 
 function Chest:OnInteract(player)

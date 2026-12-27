@@ -6,6 +6,7 @@ Actor = S2D_Class("Actor")
 Actor.Body = { x = 0, y = 0, width = 16, height = 16 }
 Actor.InvulnerableDuration = 0.5
 Actor.MaxHealthCount = math.huge -- No Cap set unless the child class sets it
+Actor.bInteractable = false
 
 function Actor:Init(params)
 	params = params or {}
