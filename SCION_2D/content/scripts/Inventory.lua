@@ -21,3 +21,11 @@ Inventory.AddBombs = function(amount)
 	Inventory.bombs = math.min(Inventory.MaxBombs, Inventory.bombs + amount)
 end
 
+Inventory.UseKey = function()
+	if Inventory.keys <= 0 then
+		return false
+	end
+
+	Inventory.keys = Inventory.keys - 1
+	return true
+end

@@ -15,6 +15,12 @@
         "assets": {
             "textures": [
                 {
+                    "name": "doors",
+                    "path": "assets\\textures\\doors.png",
+                    "bPixelArt": true,
+                    "bTilemap": false
+                },
+                {
                     "name": "Overworld",
                     "path": "assets\\textures\\Overworld.png",
                     "bPixelArt": true,
