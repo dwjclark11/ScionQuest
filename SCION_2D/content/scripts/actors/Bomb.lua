@@ -9,6 +9,8 @@ Bomb.SlowBlink = 0.3
 Bomb.FastBlink = 0.1
 Bomb.FastBlinkStart = 0.8
 Bomb.PlaceDistance = 20
+Bomb.Radius = 28
+Bomb.Damage = 2
 
 function Bomb:Init(params)
 	params = params or {}
@@ -19,6 +21,17 @@ end
 function Bomb:Explode()
 	local x, y = self:GetCenter()
 	World.Add(Effect:Create({ kind = "Explosion", x = x, y = y }))
+	
+	for _, actor in ipairs(World.actors) do
+		if actor ~= self and not actor.bRemoved and self:DistanceTo(actor) < Bomb.Radius then
+			if actor.OnExplode then
+				actor:OnExplode()
+			elseif actor.team ~= "none" and not actor.bDead then
+				actor:TakeDamage(Bomb.Damage, x, y)
+			end
+		end
+	end
+
 	World.Remove(self)
 end
 

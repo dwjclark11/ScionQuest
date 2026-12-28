@@ -5,8 +5,8 @@
         "objectmapPath": "overworld\\overworld_objects.sgo",
         "defaultMusic": "",
         "canvas": {
-            "width": 640,
-            "height": 480,
+            "width": 1200,
+            "height": 1200,
             "tileWidth": 16,
             "tileHeight": 16
         },
