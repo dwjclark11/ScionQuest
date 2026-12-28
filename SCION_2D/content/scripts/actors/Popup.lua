@@ -18,6 +18,7 @@ function Popup:Init(params)
 	end
 	Actor.Init(self, { entity = entity })
 	self.age = 0
+	self.bTransient = true
 end
 
 function Popup:Update(dt)

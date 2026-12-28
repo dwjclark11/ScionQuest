@@ -11,11 +11,13 @@ Bomb.FastBlinkStart = 0.8
 Bomb.PlaceDistance = 20
 Bomb.Radius = 28
 Bomb.Damage = 2
+Bomb.Layer = 5
 
 function Bomb:Init(params)
 	params = params or {}
 	Actor.Init(self, { entity = params.entity, team = "none" })
 	self.timer = Bomb.FuseTime
+	self.bTransient = true
 end
 
 function Bomb:Explode()
@@ -55,6 +57,6 @@ Bomb.Place = function(owner)
 	local x, y = owner:GetCenter()
 	local bombX = x + facing.x * Bomb.PlaceDistance
 	local bombY = y + 8 + facing.y * Bomb.PlaceDistance
-	local entity = ActorUtils.CreateWorldSprite("bombs", 16, 16, 0, 2, 2, bombX - 8, bombY - 8)
+	local entity = ActorUtils.CreateWorldSprite("bombs", 16, 16, 0, 2, Bomb.Layer, bombX - 8, bombY - 8)
 	World.Add(Bomb:Create({ entity = entity }))
 end

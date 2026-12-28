@@ -7,6 +7,8 @@ Actor.Body = { x = 0, y = 0, width = 16, height = 16 }
 Actor.InvulnerableDuration = 0.5
 Actor.MaxHealthCount = math.huge -- No Cap set unless the child class sets it
 Actor.bInteractable = false
+Actor.bAlwaysActive = false
+Actor.bTransient = false
 
 function Actor:Init(params)
 	params = params or {}
@@ -96,6 +98,9 @@ end
 
 function Actor:OnInteract(player)
 	return false
+end
+
+function Actor:OnRoomExit()
 end
 
 function Actor:OnRemove()

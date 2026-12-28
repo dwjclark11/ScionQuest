@@ -15,6 +15,7 @@ function Projectile:Init(params)
 		"shots", 16, 16, 0, 0, Projectile.Layer, params.x - 8, params.y - 8
 	)
 	Actor.Init(self, { entity = entity, team = "none" })
+	self.bTransient = true
 	self.owner = params.owner
 	self.ownerTeam = params.owner.team
 	self.x = params.x

@@ -15,7 +15,8 @@ main = {
 				return gPlayer
 			end)
 			World.Load()
-			gFollowCamera = FollowCamera(FollowCamParams({ scale = 2.0 }), gPlayer.entity )
+			--gFollowCamera = FollowCamera(FollowCamParams({ scale = 2.0 }), gPlayer.entity )
+			Room.Start(gPlayer)
 			Hud.Create(gPlayer)
 			S2D_log("Created Player: %d", gPlayer.entity:id())
 		end
@@ -24,9 +25,12 @@ main = {
 		update = function() 
 			Input.Poll()
 			local dt = S2D_DeltaTime()
-			World.Update(dt)
+			if not Room.IsScrolling() then
+				World.Update(dt)
+			end
 			Hud.Update()
-			gFollowCamera:update()
+			Room.Update(dt)
+			--gFollowCamera:update()
 
 			if Keyboard.justReleased(KEY_P) then
 				gPlayer:AddMaxHealth(2)

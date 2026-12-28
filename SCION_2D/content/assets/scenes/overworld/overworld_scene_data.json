@@ -5,8 +5,8 @@
         "objectmapPath": "overworld\\overworld_objects.sgo",
         "defaultMusic": "",
         "canvas": {
-            "width": 1200,
-            "height": 1200,
+            "width": 1280,
+            "height": 880,
             "tileWidth": 16,
             "tileHeight": 16
         },
@@ -19,7 +19,41 @@
                 "y": 0.0
             }
         },
+        "ambient": {
+            "r": 1.0,
+            "g": 1.0,
+            "b": 1.0
+        },
         "hidden_tile_layers": [],
-        "sceneFolders": []
+        "sceneFolders": [
+            {
+                "id": 1,
+                "parentId": 0,
+                "name": "Colliders",
+                "bExpanded": false,
+                "entities": []
+            },
+            {
+                "id": 2,
+                "parentId": 1,
+                "name": "Area_1",
+                "bExpanded": false,
+                "entities": [
+                    "Wall_12",
+                    "Wall_1",
+                    "Wall_11",
+                    "Wall_2",
+                    "Wall_10",
+                    "Wall_3",
+                    "Wall_4",
+                    "Wall_5",
+                    "Wall_6",
+                    "Wall_7",
+                    "Wall_8",
+                    "Wall_9",
+                    "Wall_13"
+                ]
+            }
+        ]
     }
 }

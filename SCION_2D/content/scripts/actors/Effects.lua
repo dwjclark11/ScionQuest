@@ -7,7 +7,7 @@ Effect = S2D_Class("Effect", Actor)
 Effect.Frames = { 0, 1 }
 Effect.FrameTime = 0.12
 Effect.Size = 32
-Effect.Layer = 5
+Effect.Layer = 6
 
 Effect.Kinds =
 {
@@ -23,6 +23,7 @@ function Effect:Init(params)
 		def.texture, size, size, 0, 0, Effect.Layer, params.x - size * 0.5, params.y - size * 0.5
 	)
 	Actor.Init(self, { entity = entity })
+	self.bTransient = true
 	self.def = def
 	self.time = 0
 end

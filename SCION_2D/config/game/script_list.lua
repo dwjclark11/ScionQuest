@@ -9,6 +9,7 @@ ScriptList = {
 	"scripts\\utilities\\ActorUtils.lua", 
 	"scripts\\utilities\\CombatUtils.lua", 
 	"scripts\\utilities\\Input.lua", 
+	"scripts\\Room.lua", 
 	"scripts\\actors\\player_states\\PlayerWalkState.lua", 
 	"scripts\\actors\\player_states\\PlayerAttackState.lua", 
 	"scripts\\actors\\enemy_states\\slime\\SlimeIdleState.lua", 

@@ -42,6 +42,14 @@ World.Sweep = function()
 	World.actors = alive
 end
 
+World.StopBodies = function()
+	for _, actor in ipairs(World.actors) do
+		if actor.entity:hasComponent(PhysicsComp) then
+			ActorUtils.StopActor(actor.entity)
+		end
+	end
+end
+
 -- Adds pending actors to the world and then updates all of the actors that are not
 -- pending removal
 World.Update = function(dt)
@@ -51,7 +59,7 @@ World.Update = function(dt)
 	World.pending = {}
 
 	for _, actor in ipairs(World.actors) do
-		if not actor.bRemoved then
+		if not actor.bRemoved and Room.IsActive(actor) then
 			actor:Update(dt)
 		end
 	end
@@ -109,4 +117,14 @@ World.TraceActors = function(entity, rect, hitIds)
 		end
 	end
 	return actors
+end
+
+World.CountTeam = function(team)
+	local count = 0
+	for _, actor in ipairs(World.actors) do
+		if actor.team == team and not actor.bRemoved and not actor.bDead and Room.IsActive(actor) then
+			count = count + 1
+		end
+	end
+	return count
 end

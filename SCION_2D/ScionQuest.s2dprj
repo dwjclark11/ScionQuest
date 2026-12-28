@@ -4,7 +4,7 @@
         "warning": "DO NOT CHANGE UNLESS YOU KNOW WHAT YOU ARE DOING."
     },
     "project_data": {
-        "project_name": "ScionQuest",
+        "project_name": "ScionQuest1234",
         "main_lua_script": "scripts\\main.lua",
         "file_icon": "",
         "game_type": "Top Down",
@@ -73,6 +73,12 @@
                     "path": "assets\\textures\\bombs.png",
                     "bPixelArt": true,
                     "bTilemap": false
+                },
+                {
+                    "name": "px",
+                    "path": "assets\\textures\\px.png",
+                    "bPixelArt": false,
+                    "bTilemap": false
                 }
             ],
             "soundfx": [],
@@ -113,6 +119,15 @@
             "gravity": 0.0,
             "velocityIterations": 10,
             "positionIterations": 8
+        },
+        "graphics": {
+            "windowWidth": 640,
+            "windowHeight": 480,
+            "windowMode": "windowed",
+            "windowResizable": true,
+            "lightingEnabled": false,
+            "maxLights": 64,
+            "normalMapsEnabled": false
         },
         "audio_config": {
             "bGlobalEnabled": false,

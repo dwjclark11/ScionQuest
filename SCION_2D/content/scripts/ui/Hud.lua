@@ -13,20 +13,25 @@ local HeartScale <const> = 2
 local HeartSpacing <const> = 32
 local HeartsPerRow <const> = 8
 local RowSpacing <const> = 32
+local IconSize <const> = 32
+local CounterWidth <const> = 72
+local CounterRowSpacing <const> = 38
 
-local CounterSpacing <const> = 80
+local function BandMiddle(height)
+	return (Room.ScreenTop - height) * 0.5
+end
 
 function Hud.BuildHearts()
 	local player = Hud.player
 	local count = math.ceil(math.min(player.maxHealth, player.MaxHealthCount) / 2)
+	local top = BandMiddle(RowSpacing + IconSize)
 	for index = 1, count do
 		local column = (index - 1) % HeartsPerRow
 		local row = (index - 1) // HeartsPerRow
 		local x = Margin + column * HeartSpacing
-		local y = Margin + row * RowSpacing
+		local y = top + row * RowSpacing
 		Hud.hearts[index] = ActorUtils.CreateUISprite("hud_icons", 16, 16, 0, 0, Layer, x, y, HeartScale)
 	end
-
 	Hud.builtMaxHealth = player.maxHealth
 end
 
@@ -37,11 +42,11 @@ function Hud.ClearHearts()
 	Hud.hearts = {}
 end
 
-local function CreateCounter(frame, x)
+local function CreateCounter(frame, x, y)
 	local counter = { value = -1 }
-	counter.icon = ActorUtils.CreateUISprite("hud_icons", 16, 16, frame, 0, Layer, x, Margin, 2)
-	counter.tens = ActorUtils.CreateUISprite("hud_icons", 8, 16, 0, 1, Layer, x + 40, Margin, 2)
-	counter.ones = ActorUtils.CreateUISprite("hud_icons", 8, 16, 0, 1, Layer, x + 56, Margin, 2)
+	counter.icon = ActorUtils.CreateUISprite("hud_icons", 16, 16, frame, 0, Layer, x, y, 2)
+	counter.tens = ActorUtils.CreateUISprite("hud_icons", 8, 16, 0, 1, Layer, x + 40, y, 2)
+	counter.ones = ActorUtils.CreateUISprite("hud_icons", 8, 16, 0, 1, Layer, x + 56, y, 2)
 	return counter
 end
 
@@ -58,10 +63,11 @@ local function SetCounter(counter, value)
 end
 
 function Hud.BuildCounters()
-	local left = S2D_WindowWidth() - Margin - 3 * CounterSpacing + 8
-	Hud.counters.rupees = CreateCounter(3, left)
-	Hud.counters.keys = CreateCounter(4, left + CounterSpacing)
-	Hud.counters.bombs = CreateCounter(5, left + CounterSpacing * 2)
+	local left = S2D_WindowWidth() - Margin - CounterWidth
+	local top = BandMiddle(CounterRowSpacing * 2 + IconSize)
+	Hud.counters.rupees = CreateCounter(3, left, top)
+	Hud.counters.keys = CreateCounter(4, left, top + CounterRowSpacing)
+	Hud.counters.bombs = CreateCounter(5, left, top + CounterRowSpacing * 2)
 end
 
 function Hud.UpdateCounters()
@@ -92,7 +98,6 @@ function Hud.UpdateHearts()
 		elseif points == 1 then
 			frame = 1
 		end
-
 		ActorUtils.SetFrame(heart, frame, 0)
 	end
 end
@@ -101,4 +106,3 @@ Hud.Update = function()
 	Hud.UpdateHearts()
 	Hud.UpdateCounters()
 end
-

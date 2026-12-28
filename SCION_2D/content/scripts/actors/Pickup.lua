@@ -61,6 +61,7 @@ function Pickup:Init(params)
 	self.kind = params.kind
 	self.def = Pickup.Kinds[self.kind]
 	self.lifetime = params.lifetime
+	self.bTransient = params.lifetime ~= nil
 	self.age = 0
 
 	ActorUtils.SetFrame(self.entity, self.def.frame, 0)

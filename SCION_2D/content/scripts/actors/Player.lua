@@ -7,6 +7,7 @@ Player.FACING_ROWS = { up = 2, down = 0, left = 3, right = 1 }
 Player.Body = { x = 0, y = 0, width = 16, height = 32 }
 Player.InvulnerableDuration = 1.0
 Player.MaxHealthCount = 32
+Player.bAlwaysActive = true
 
 local InteractRange <const> = 26
 
