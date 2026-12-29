@@ -5,6 +5,9 @@ Game = {}
 
 Game.bFrozen = false
 Game.mode = "play"
+Game.DeathDelay = 1.5
+Game.BlankScene = "blank"
+Game.sceneName = "overworld" -- Temporary, needs to get the current scene frome the Manager
 
 function Game.IsFrozen()
 	return Game.mode ~= "play" or Dialogue.IsOpen() or Room.IsScrolling()
@@ -25,6 +28,7 @@ end
 Game.PauseEntries =
 {
 	{ label = "Resume", Run = function() Game.SetMode("play") end },
+	{ label = "Restart room", Run = function() Game.Respawn() end },
 }
 
 Game.OverEntries =
@@ -67,11 +71,67 @@ function Game.StatusText()
 	return string.format("Rupees %d   Keys %d   Bombs %d", Inventory.rupees, Inventory.keys, Inventory.bombs)
 end
 
+function Game.OnPlayerDied()
+	Game.deathTimer = Game.DeathDelay
+end
+
+local function ClearScreenEntities()
+	local doomed = {}
+	Registry():getEntities(Transform):for_each(
+		function(entity)
+			if entity:hasComponent(UIComp) or entity:hasComponent(TextComponent) then
+				doomed[#doomed + 1] = entity:id()
+			end
+		end
+	)
+	for _, id in ipairs(doomed) do
+		Entity(id):destroy()
+	end
+end
+
+function Game.Start(bApplySave)
+	Game.mode = "play"
+	Game.deathTimer = nil
+	World.RegisterFactory("Player", function(entity)
+		gPlayer = Player:Create({ entity = entity })
+		return gPlayer
+	end)
+	World.Load()
+	Room.Start(gPlayer)
+	Hud.Create(gPlayer)
+	S2D_log("Created Player: %d", gPlayer.entity:id())
+end
+
+function Game.Respawn()
+	local maxHealth = gPlayer.maxHealth
+	Game.SetMode("play")
+	World.Clear()
+	ClearScreenEntities()
+	SceneManager.changeScene(Game.BlankScene)
+	SceneManager.changeScene(Game.sceneName)
+	Game.Start()
+	gPlayer.maxHealth = maxHealth
+	gPlayer.health = maxHealth
+end
+
 function Game.Update(dt)
 	Game.ApplyFreeze()
 
+	if Game.deathTimer then
+		Game.deathTimer = Game.deathTimer - dt
+		if Game.deathTimer <= 0 then
+			Game.deathTimer = nil
+			Game.SetMode("over")
+		end
+		return
+	end
+
+	if Game.mode == "over" then
+		return
+	end
+
 	if Input.Pressed("pause") then
-		if Game.mode == "play" and not Dialogue.IsOpen() then
+		if Game.mode == "play" and not Dialogue.IsOpen() and not Menu.IsOpen() then
 			Game.SetMode("pause")
 		elseif Game.mode == "pause" then
 			Game.SetMode("play")

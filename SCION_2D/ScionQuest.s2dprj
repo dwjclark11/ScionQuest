@@ -92,6 +92,10 @@
             ],
             "scenes": [
                 {
+                    "name": "blank",
+                    "sceneData": "assets/scenes\\blank\\blank_scene_data.json"
+                },
+                {
                     "name": "overworld",
                     "sceneData": "assets/scenes\\overworld\\overworld_scene_data.json"
                 }

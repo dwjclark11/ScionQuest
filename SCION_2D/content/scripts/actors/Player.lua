@@ -37,6 +37,7 @@ end
 function Player:OnDeath()
 	ActorUtils.SetTint(self.entity, 90, 90, 90, 255)
 	S2D_log("Game over")
+	Game.OnPlayerDied()
 end
 
 function Player:UpdateBlink()

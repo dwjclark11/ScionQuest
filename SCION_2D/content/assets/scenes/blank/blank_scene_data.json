@@ -1,0 +1,28 @@
+{
+    "scene_data": {
+        "name": "blank",
+        "tilemapPath": "blank\\blank_tilemap.stm",
+        "objectmapPath": "blank\\blank_objects.sgo",
+        "defaultMusic": "",
+        "canvas": {
+            "width": 640,
+            "height": 480,
+            "tileWidth": 16,
+            "tileHeight": 16
+        },
+        "mapType": "grid",
+        "playerStart": {
+            "enabled": false,
+            "character": "default",
+            "position": {
+                "x": 0.0,
+                "y": 0.0
+            }
+        },
+        "ambient": {
+            "r": 1.0,
+            "g": 1.0,
+            "b": 1.0
+        }
+    }
+}

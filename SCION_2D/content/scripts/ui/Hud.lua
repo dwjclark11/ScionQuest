@@ -21,18 +21,22 @@ local function BandMiddle(height)
 	return (Room.ScreenTop - height) * 0.5
 end
 
-function Hud.BuildHearts()
-	local player = Hud.player
-	local count = math.ceil(math.min(player.maxHealth, player.MaxHealthCount) / 2)
+local function HeartPosition(index)
+	local column = (index - 1) % HeartsPerRow
+	local row = (index - 1) // HeartsPerRow
+	local rowWidth = (HeartsPerRow - 1) * HeartSpacing + IconSize
+	local left = Room.ScreenLeft + Room.Width * Room.Scale - Margin - rowWidth
 	local top = BandMiddle(RowSpacing + IconSize)
+	return left + column * HeartSpacing, top + row * RowSpacing
+end
+
+function Hud.BuildHearts()
+	local count = math.ceil(Hud.player.maxHealth / 2)
 	for index = 1, count do
-		local column = (index - 1) % HeartsPerRow
-		local row = (index - 1) // HeartsPerRow
-		local x = Margin + column * HeartSpacing
-		local y = top + row * RowSpacing
+		local x, y = HeartPosition(index)
 		Hud.hearts[index] = ActorUtils.CreateUISprite("hud_icons", 16, 16, 0, 0, Layer, x, y, HeartScale)
 	end
-	Hud.builtMaxHealth = player.maxHealth
+	Hud.builtMaxHealth = Hud.player.maxHealth
 end
 
 function Hud.ClearHearts()
@@ -78,6 +82,9 @@ end
 
 Hud.Create = function(player)
 	Hud.player = player
+	Hud.hearts = {}
+	Hud.builtMaxHealth = 0
+	Hud.counters = {}
 	Hud.BuildHearts()
 	Hud.BuildCounters()
 	Hud.UpdateCounters()

@@ -9,24 +9,18 @@
 main = { 
 	[1] = { 
 		init = function()
-			local reg = Registry()
-			World.RegisterFactory("Player", function(entity)
-				gPlayer = Player:Create({ entity = entity })
-				return gPlayer
-			end)
-			World.Load()
-			Room.Start(gPlayer)
-			Hud.Create(gPlayer)
-			S2D_log("Created Player: %d", gPlayer.entity:id())
+			Game.Start()
+			S2D_log("Game started")
 		end
 	}, 
 	[2] = { 
 		update = function() 
 			Input.Poll()
 			local dt = S2D_DeltaTime()
-			if not Room.IsScrolling() then
+			if not Game.IsFrozen() then
 				World.Update(dt)
 			end
+
 			Hud.Update()
 			Dialogue.Update(dt)
 			Menu.Update(dt)
