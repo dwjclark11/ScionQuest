@@ -10,6 +10,8 @@ local KEY_MAP <const> =
 	right	= { KEY_D, KEY_RIGHT },
 	attack	= { KEY_SPACE, KEY_J },
 	item	= { KEY_I, KEY_K },
+	confirm = { KEY_SPACE },
+	pause	= { KEY_BACKSPACE },
 	-- Add more key bindings for different actions
 }
 
@@ -21,6 +23,8 @@ local BUTTON_MAP <const> =
 	right	= { DPAD_RIGHT },
 	attack	= { GP_BTN_A },
 	item	= { GP_BTN_X },
+	confirm = { GP_BTN_A },
+	pause	= { GP_BTN_START },
 }
 
 local STICK_THRESHOLD <const> = 16000
