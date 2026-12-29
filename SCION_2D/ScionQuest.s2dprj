@@ -83,7 +83,13 @@
             ],
             "soundfx": [],
             "music": [],
-            "fonts": [],
+            "fonts": [
+                {
+                    "name": "ui",
+                    "path": "assets\\fonts\\Tiny RPG - Mana Branch.ttf",
+                    "fontSize": 32.0
+                }
+            ],
             "scenes": [
                 {
                     "name": "overworld",

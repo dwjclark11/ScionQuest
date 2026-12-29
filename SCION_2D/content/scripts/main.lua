@@ -15,7 +15,6 @@ main = {
 				return gPlayer
 			end)
 			World.Load()
-			--gFollowCamera = FollowCamera(FollowCamParams({ scale = 2.0 }), gPlayer.entity )
 			Room.Start(gPlayer)
 			Hud.Create(gPlayer)
 			S2D_log("Created Player: %d", gPlayer.entity:id())
@@ -29,12 +28,9 @@ main = {
 				World.Update(dt)
 			end
 			Hud.Update()
+			Dialogue.Update(dt)
+			Game.Update(dt)
 			Room.Update(dt)
-			--gFollowCamera:update()
-
-			if Keyboard.justReleased(KEY_P) then
-				gPlayer:AddMaxHealth(2)
-			end
 		end
 	}, 
 	[3] = { 
