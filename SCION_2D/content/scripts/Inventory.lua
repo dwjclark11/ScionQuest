@@ -38,3 +38,12 @@ Inventory.UseBomb = function()
 	Inventory.bombs = Inventory.bombs - 1
 	return true
 end
+
+Inventory.SpendRupees = function(amount)
+	if Inventory.rupees < amount then
+		return false
+	end
+
+	Inventory.rupees = Inventory.rupees - amount
+	return true
+end

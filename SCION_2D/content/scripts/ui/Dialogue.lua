@@ -16,7 +16,7 @@ function Dialogue.IsOpen()
 	return Dialogue.bOpen
 end
 
-function Dialogue.Open(pages)
+function Dialogue.Open(pages, onClose)
 	if Dialogue.bOpen then
 		return
 	end
@@ -29,14 +29,12 @@ function Dialogue.Open(pages)
 	local top = S2D_WindowHeight() - BoxHeight - BoxMargin
 	Dialogue.pages = pages
 	Dialogue.pageIndex = 1
+	Dialogue.onClose = onClose
 	Dialogue.bOpen = true
 	Dialogue.bJustOpened = true
-	Dialogue.parts =
-	{
-		Ui.CreatePanel(BoxMargin - 2, top - 2, width + 4, BoxHeight + 4, 255, 255, 255, 255, Ui.Layer),
-		Ui.CreatePanel(BoxMargin, top, width, BoxHeight, 20, 24, 48, 235, Ui.Layer + 1),
-	}
+	Dialogue.parts = Ui.CreateBox(BoxMargin, top, width, BoxHeight)
 	Dialogue.text = Ui.CreateText("", BoxMargin + TextPadding, top + TextPadding, 255, 255, 255, width - TextPadding * 2)
+	Dialogue.prompt = Ui.CreateText("v", BoxMargin + width - 32, top + BoxHeight - 32, 255, 220, 90)
 	Dialogue.parts[#Dialogue.parts + 1] = Dialogue.prompt
 	Dialogue.parts[#Dialogue.parts + 1] = Dialogue.text
 	Dialogue.ShowPage(1)
@@ -53,6 +51,11 @@ function Dialogue.Close()
 	Ui.Destroy(Dialogue.parts)
 	Dialogue.parts = {}
 	Dialogue.bOpen = false
+	local onClose = Dialogue.onClose
+	Dialogue.onClose = nil
+	if onClose then
+		onClose()
+	end
 end
 
 function Dialogue.IsPageComplete()

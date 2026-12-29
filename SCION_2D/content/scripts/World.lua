@@ -15,6 +15,7 @@ World.factories = {}
 World.Add = function(actor)
 	World.byId[actor.id] = actor
 	World.pending[#World.pending + 1] = actor
+	S2D_log("Added actor: %s", actor.name)
 end
 
 -- Set the actors remove flag so it can be removed during the sweep

@@ -10,7 +10,7 @@ Game.BlankScene = "blank"
 Game.sceneName = "overworld" -- Temporary, needs to get the current scene frome the Manager
 
 function Game.IsFrozen()
-	return Game.mode ~= "play" or Dialogue.IsOpen() or Room.IsScrolling()
+	return Game.mode ~= "play" or Dialogue.IsOpen() or Menu.IsOpen() or ShopWindow.IsOpen() or Room.IsScrolling()
 end
 
 function Game.ApplyFreeze()
@@ -46,14 +46,19 @@ function Game.SetMode(mode)
 	if mode == "pause" then
 		Game.overlay = 
 		{ 
-			Game.CreateDim(),
+			Game.CreateDim(), 
 			Ui.CreateText("PAUSED", 280, 70, 255, 255, 255), 
 			Ui.CreateText(Game.StatusText(), 190, 330, 255, 220, 90) 
 		}
 
 		Menu.Open(Game.PauseEntries)
 	elseif mode == "over" then
-		Game.overlay = { Game.CreateDim(), Ui.CreateText("GAME OVER", 262, 70, 255, 90, 90) }
+		Game.overlay = 
+		{ 
+			Game.CreateDim(), 
+			Ui.CreateText("GAME OVER", 262, 70, 255, 90, 90) 
+		}
+
 		Menu.Open(Game.OverEntries)
 	else
 		Menu.Close()
@@ -116,7 +121,7 @@ end
 
 function Game.Update(dt)
 	Game.ApplyFreeze()
-
+	 
 	if Game.deathTimer then
 		Game.deathTimer = Game.deathTimer - dt
 		if Game.deathTimer <= 0 then

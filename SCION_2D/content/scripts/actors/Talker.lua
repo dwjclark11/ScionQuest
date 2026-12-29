@@ -24,6 +24,7 @@ Talker.Kinds =
 	SignWelcome = { column = 0, row = 1, lines = { "Welcome to the village.", "Mind the slimes, they bite." } },
 	SignBomb = { column = 1, row = 1, lines = BombSignLines },
 	Elder = { column = 7, row = 2, lines = ElderLines },
+	Merchant = { column = 4, row = 2, lines = { "Welcome!", "Everything here is for sale.", "Stand in front of an item and press attack." } },
 }
 
 function Talker:Init(params)

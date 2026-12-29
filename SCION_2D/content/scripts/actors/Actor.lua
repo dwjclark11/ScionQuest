@@ -58,7 +58,7 @@ function Actor:UpdateTimers(dt)
 end
 
 function Actor:TakeDamage(amount, sourceX, sourceY)
-	if self.bDead or self.invulnerableTime > 0 then
+	if self.bDead or self.team == "none" or self.invulnerableTime > 0 then
 		return false
 	end
 

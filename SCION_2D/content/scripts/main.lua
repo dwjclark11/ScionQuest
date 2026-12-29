@@ -24,6 +24,7 @@ main = {
 			Hud.Update()
 			Dialogue.Update(dt)
 			Menu.Update(dt)
+			ShopWindow.Update(dt)
 			Game.Update(dt)
 			Room.Update(dt)
 		end

@@ -62,6 +62,7 @@ function Player:TryInteract()
 			local alignment = directionX * facing.x + directionY * facing.y
 			
 			if distance < InteractRange and (distance < 6 or alignment > 0.5) then
+				S2D_log("Interacting with: %s", actor.name)
 				if actor:OnInteract(self) then
 					return true
 				end
