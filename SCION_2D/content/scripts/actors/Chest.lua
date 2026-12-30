@@ -36,8 +36,17 @@ function Chest:OnInteract(player)
 	self.bOpen = true
 	self.bInteractable = false
 	ActorUtils.SetFrame(self.entity, Chest.OpenFrame, 0)
+	self:SetSaveFlag()
 	self:Give()
 	return true
+end
+
+function Chest:ApplySave()
+	if self:HasSaveFlag() then
+		self.bOpen = true
+		self.bInteractable = false
+		ActorUtils.SetFrame(self.entity, Chest.OpenFrame, 0)
+	end
 end
 
 World.RegisterFactory("Chest", function(entity)

@@ -108,11 +108,20 @@ end
 
 function ShopStand:MarkSold(offer)
 	self.sold[offer.key] = true
+	self:SetSaveFlag(offer.key)
 end
 
 function ShopStand:OnInteract(player)
 	ShopWindow.Open(self)
 	return true
+end
+
+function ShopStand:ApplySave()
+	for _, offer in ipairs(self:GetOffers()) do
+		if offer.def.bOnce and self:HasSaveFlag(offer.key) then
+			self:MarkSold(offer)
+		end
+	end
 end
 
 for name in pairs(ShopStand.Shops) do

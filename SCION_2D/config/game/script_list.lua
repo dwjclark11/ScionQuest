@@ -5,6 +5,7 @@
 
 
 ScriptList = { 
+	"scripts\\utilities\\SaveGame.lua", 
 	"scripts\\World.lua", 
 	"scripts\\utilities\\ActorUtils.lua", 
 	"scripts\\utilities\\CombatUtils.lua", 

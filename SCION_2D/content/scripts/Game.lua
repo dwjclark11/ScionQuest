@@ -28,6 +28,7 @@ end
 Game.PauseEntries =
 {
 	{ label = "Resume", Run = function() Game.SetMode("play") end },
+	{ label = "Save", Run = function() Game.SaveGame() end },
 	{ label = "Restart room", Run = function() Game.Respawn() end },
 }
 
@@ -35,6 +36,11 @@ Game.OverEntries =
 {
 	{ label = "Continue", Run = function() Game.Respawn() end },
 }
+
+function Game.SaveGame()
+	SaveGame.Save()
+	Dialogue.Open("Game saved.")
+end
 
 function Game.CreateDim()
 	return Ui.CreatePanel(0, 0, S2D_WindowWidth(), S2D_WindowHeight(), 0, 0, 0, 140, Ui.Layer - 1)
@@ -101,22 +107,27 @@ function Game.Start(bApplySave)
 		gPlayer = Player:Create({ entity = entity })
 		return gPlayer
 	end)
+
 	World.Load()
+
+	if bApplySave then
+		--SaveGame.Apply()
+	end
+	
 	Room.Start(gPlayer)
 	Hud.Create(gPlayer)
 	S2D_log("Created Player: %d", gPlayer.entity:id())
 end
 
 function Game.Respawn()
-	local maxHealth = gPlayer.maxHealth
+	SaveGame.Capture()
+	SaveGame.data.health = SaveGame.data.maxHealth
 	Game.SetMode("play")
 	World.Clear()
 	ClearScreenEntities()
 	SceneManager.changeScene(Game.BlankScene)
 	SceneManager.changeScene(Game.sceneName)
-	Game.Start()
-	gPlayer.maxHealth = maxHealth
-	gPlayer.health = maxHealth
+	Game.Start(true)
 end
 
 function Game.Update(dt)

@@ -105,7 +105,13 @@ World.Load = function()
 	)
 
 	for _, item in ipairs(found) do
-		World.Add(World.factories[item.kind](Entity(item.id)))
+		local actor = World.factories[item.kind](Entity(item.id))
+		if not actor then
+			S2D_log("Factory returned nil for %s", tostring(item.kind))
+		else
+			World.Add(actor)
+			actor:ApplySave()
+		end
 	end
 end
 

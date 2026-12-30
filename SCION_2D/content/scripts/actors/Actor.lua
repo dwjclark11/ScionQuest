@@ -103,6 +103,25 @@ end
 function Actor:OnRoomExit()
 end
 
+function Actor:FlagName(suffix)
+	local name = Game.sceneName .. "/" .. self.name
+	if suffix then
+		name = name .. "/" .. suffix
+	end
+	return name
+end
+
+function Actor:SetSaveFlag(suffix)
+	SaveGame.SetFlag(self:FlagName(suffix))
+end
+
+function Actor:HasSaveFlag(suffix)
+	return SaveGame.HasFlag(self:FlagName(suffix))
+end
+
+function Actor:ApplySave()
+end
+
 function Actor:OnRemove()
 	self.entity:destroy()
 end

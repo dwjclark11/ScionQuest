@@ -9,6 +9,7 @@
 main = { 
 	[1] = { 
 		init = function()
+			SaveGame.Load()
 			Game.Start()
 			S2D_log("Game started")
 		end
