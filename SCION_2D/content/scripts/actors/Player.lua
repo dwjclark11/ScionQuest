@@ -74,10 +74,5 @@ function Player:TryInteract()
 end
 
 function Player:UseItem()
-	if not Inventory.UseBomb() then
-		return false
-	end
-
-	Bomb.Place(self)
-	return true
+	return Items.Use(self)
 end

@@ -19,6 +19,7 @@ end
 
 Inventory.AddBombs = function(amount)
 	Inventory.bombs = math.min(Inventory.MaxBombs, Inventory.bombs + amount)
+	Items.Unlock("Bomb")
 end
 
 Inventory.UseKey = function()

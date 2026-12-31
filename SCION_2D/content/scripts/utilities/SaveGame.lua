@@ -6,8 +6,24 @@ SaveGame = {}
 SaveGame.Path = "savegame.txt"
 SaveGame.Fields = { "version", "health", "maxHealth", "rupees", "keys", "bombs" }
 
+local SetPrefixes <const> = { flag = "flags", item = "items" }
+
+local function SortedNames(set)
+	local names = {}
+	for name in pairs(set) do
+		names[#names + 1] = name
+	end
+	table.sort(names)
+	return names
+end
+
+
 SaveGame.Defaults = function()
-	return { version = 1, health = 6, maxHealth = 6, rupees = 0, keys = 0, bombs = 0, flags = {} }
+	return
+	{
+		version = 1, health = 6, maxHealth = 6, rupees = 0, keys = 0, bombs = 0,
+		flags = {}, items = Items.NewOwned(),
+	}
 end
 
 SaveGame.data = SaveGame.Defaults()
@@ -18,14 +34,12 @@ SaveGame.Serialize = function()
 		lines[#lines + 1] = field .. "=" .. tostring(SaveGame.data[field])
 	end
 
-	local names = {}
-	for name in pairs(SaveGame.data.flags) do
-		names[#names + 1] = name
+	for _, prefix in ipairs(SortedNames(SetPrefixes)) do
+		for _, name in ipairs(SortedNames(SaveGame.data[SetPrefixes[prefix]])) do
+			lines[#lines + 1] = prefix .. "." .. name .. "=1"
+		end
 	end
-	table.sort(names)
-	for _, name in ipairs(names) do
-		lines[#lines + 1] = "flag." .. name .. "=1"
-	end
+	lines[#lines + 1] = "selected=" .. SaveGame.data.selected
 
 	return table.concat(lines, "\n") .. "\n"
 end
@@ -36,9 +50,12 @@ SaveGame.Parse = function(text)
 		local line = (string.gsub(rawLine, "\r", ""))
 		local key, value = string.match(line, "^([^=]+)=(.*)$")
 		if key then
-			local flagName = string.match(key, "^flag%.(.+)$")
-			if flagName then
-				data.flags[flagName] = true
+			local prefix, name = string.match(key, "^(%a+)%.(.+)$")
+			local field = SetPrefixes[prefix]
+			if field then
+				data[field][name] = true
+			elseif key == "selected" then
+				data.selected = value
 			elseif type(data[key]) == "number" then
 				data[key] = tonumber(value) or data[key]
 			end
@@ -62,6 +79,8 @@ SaveGame.Capture = function()
 	data.rupees = Inventory.rupees
 	data.keys = Inventory.keys
 	data.bombs = Inventory.bombs
+	data.items = Items.CopyOwned()
+	data.selected = Items.selected
 end
 
 SaveGame.Apply = function()
@@ -71,6 +90,7 @@ SaveGame.Apply = function()
 	Inventory.rupees = data.rupees
 	Inventory.keys = data.keys
 	Inventory.bombs = data.bombs
+	Items.Restore(data.items, data.selected)
 end
 
 SaveGame.Save = function()
