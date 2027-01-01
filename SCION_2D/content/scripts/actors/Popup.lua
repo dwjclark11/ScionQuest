@@ -12,10 +12,13 @@ function Popup:Init(params)
 	local def = Pickup.Kinds[params.kind]
 	self.x = params.x - 8
 	self.startY = params.y - 8
-	local entity = ActorUtils.CreateWorldSprite("hud_icons", 16, 16, def.frame, 0, Popup.Layer, self.x, self.startY)
+	local texture, column, row = Pickup.GetIcon(def)
+	local entity = ActorUtils.CreateWorldSprite(texture, 16, 16, column, row, Popup.Layer, self.x, self.startY)
+
 	if def.tint then
 		ActorUtils.SetTint(entity, def.tint[1], def.tint[2], def.tint[3], 255)
 	end
+	
 	Actor.Init(self, { entity = entity })
 	self.age = 0
 	self.bTransient = true

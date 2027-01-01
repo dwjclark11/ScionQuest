@@ -9,6 +9,7 @@ Actor.MaxHealthCount = math.huge -- No Cap set unless the child class sets it
 Actor.bInteractable = false
 Actor.bAlwaysActive = false
 Actor.bTransient = false
+Actor.bBlocksShots = false
 
 function Actor:Init(params)
 	params = params or {}

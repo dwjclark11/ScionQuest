@@ -6,6 +6,7 @@ Items = {}
 Items.Order =
 {
 	"Bomb",
+	"Boomerang",
 }
 
 Items.NewOwned = function()
@@ -30,6 +31,15 @@ Items.Defs =
 			Inventory.UseBomb()
 			Bomb.Place(player)
 		end,
+	},
+	Boomerang =
+	{
+		title = "Boomerang",
+		info = "Hurts foes and fetches pickups.",
+		icon = "boomerang",
+		cooldown = 0.1,
+		CanUse = function() return Boomerang.active == nil end,
+		Use = function(player) Boomerang.Throw(player) end,
 	},
 }
 
@@ -86,6 +96,7 @@ end
 Items.Use = function(player)
 	local def = Items.Defs[Items.selected]
 	if Items.cooldown > 0 or not Items.Owns(Items.selected) then
+		S2D_warn("Cooling down item: %s", Items.selected)
 		return false
 	end
 

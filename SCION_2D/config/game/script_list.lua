@@ -35,6 +35,7 @@ ScriptList = {
 	"scripts\\actors\\LockedDoor.lua", 
 	"scripts\\actors\\CrackedWall.lua", 
 	"scripts\\actors\\items\\Bomb.lua", 
+	"scripts\\actors\\items\\Boomerang.lua", 
 	"scripts\\ui\\Hud.lua", 
 	"scripts\\ui\\Ui.lua", 
 	"scripts\\ui\\Dialogue.lua", 

@@ -4,10 +4,11 @@ Copyright @ Jadeite Games Studios 2026 All Rights Reserved
 LockedDoor = S2D_Class("LockedDoor", Barrier)
 
 LockedDoor.Frame = 0
+LockedDoor.Row = 0
 
 function LockedDoor:Init(params)
 	params = params or {}
-	Barrier.Init(self, { entity = params.entity, frame = LockedDoor.Frame })
+	Barrier.Init(self, { entity = params.entity, frame = LockedDoor.Frame, row = LockedDoor.Row })
 	self.bInteractable = true
 end
 

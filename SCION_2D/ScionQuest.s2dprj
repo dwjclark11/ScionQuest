@@ -63,14 +63,14 @@
                     "bTilemap": false
                 },
                 {
-                    "name": "dungeon_objects",
-                    "path": "assets\\textures\\dungeon_objects.png",
+                    "name": "shots",
+                    "path": "assets\\textures\\shots.png",
                     "bPixelArt": true,
                     "bTilemap": false
                 },
                 {
-                    "name": "shots",
-                    "path": "assets\\textures\\shots.png",
+                    "name": "dungeon_objects",
+                    "path": "assets\\textures\\dungeon_objects.png",
                     "bPixelArt": true,
                     "bTilemap": false
                 },
@@ -95,6 +95,12 @@
                 {
                     "name": "shop_items",
                     "path": "assets\\textures\\shop_items.png",
+                    "bPixelArt": true,
+                    "bTilemap": false
+                },
+                {
+                    "name": "items",
+                    "path": "assets\\textures\\items.png",
                     "bPixelArt": true,
                     "bTilemap": false
                 }

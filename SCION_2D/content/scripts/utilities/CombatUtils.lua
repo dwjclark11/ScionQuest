@@ -65,3 +65,13 @@ CombatUtils.RectsOverlap = function(first, second)
 		and first.y < second.y + second.height
 		and first.y + first.height > second.y
 end
+
+CombatUtils.HitsSolid = function(owner, rect)
+	for _, data in ipairs(CombatUtils.BoxTrace(owner.entity, rect)) do
+		local actor = World.Get(data.entityID)
+		if not actor or actor.bBlocksShots then
+			return true
+		end
+	end
+	return false
+end

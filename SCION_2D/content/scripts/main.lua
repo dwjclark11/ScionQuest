@@ -28,6 +28,7 @@ main = {
 			ShopWindow.Update(dt)
 			Game.Update(dt)
 			Room.Update(dt)
+			Items.Update(dt)
 		end
 	}, 
 	[3] = { 

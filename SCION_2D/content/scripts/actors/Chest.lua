@@ -4,6 +4,7 @@ Copyright @ Jadeite Games Studios 2026 All Rights Reserved
 Chest = S2D_Class("Chest", Actor)
 
 Chest.OpenFrame = 1
+Chest.bBlocksShots = true
 
 function Chest:Init(params)
 	params = params or {}

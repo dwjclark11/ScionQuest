@@ -44,6 +44,10 @@ local function CanAddHeartContainer()
 	return gPlayer.maxHealth < gPlayer.MaxHealthCount
 end
 
+local function UnlockItem(def)
+	Items.Unlock(def.item)
+end
+
 Pickup.Kinds =
 {
 	Heart = { frame = 0, OnCollect = Heal, CanCollect = CanHeal },
@@ -53,7 +57,16 @@ Pickup.Kinds =
 	Key = { frame = 4, amount = 1, OnCollect = AddKeys, CanCollect = CanAddKey },
 	Bomb = { frame = 5, amount = 4, OnCollect = AddBombs, CanCollect = CanAddBomb },
 	HeartContainer = { frame = 0, tint = { 255, 210, 90 }, OnCollect = AddHeartContainer, CanCollect = CanAddHeartContainer },
+	ItemBoomerang = { icon = "boomerang", item = "Boomerang", OnCollect = UnlockItem },
 }
+
+Pickup.GetIcon = function(def)
+	if def.icon then
+		local cell = ShopIcons.Cells[def.icon]
+		return ShopIcons.Texture, cell.column, cell.row
+	end
+	return "hud_icons", def.frame, 0
+end
 
 function Pickup:Init(params)
 	params = params or {}
@@ -64,7 +77,8 @@ function Pickup:Init(params)
 	self.bTransient = params.lifetime ~= nil
 	self.age = 0
 
-	ActorUtils.SetFrame(self.entity, self.def.frame, 0)
+	local _, column, row = Pickup.GetIcon(self.def)
+	ActorUtils.SetFrame(self.entity, column, row)
 
 	if self.def.tint then
 		ActorUtils.SetTint(self.entity, self.def.tint[1], self.def.tint[2], self.def.tint[3], 255)
@@ -103,6 +117,12 @@ function Pickup:UpdateLifetime(dt)
 		ActorUtils.SetTint(self.entity, tint[1], tint[2], tint[3], alpha)
 	end
 	return true
+end
+
+function Pickup:OnBoomerang()
+	if self:CanCollect() and gPlayer and not gPlayer.bDead then
+		self:Collect()
+	end
 end
 
 function Pickup:Update(dt)
