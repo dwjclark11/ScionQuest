@@ -46,7 +46,7 @@ function Talker:GetLines()
 end
 
 function Talker:OnInteract(player)
-	Dialogue.Open(self:GetLines())
+	DialogueState.Open(self:GetLines())
 	return true
 end
 

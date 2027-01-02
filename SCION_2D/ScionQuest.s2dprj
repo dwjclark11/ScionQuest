@@ -122,6 +122,10 @@
                 {
                     "name": "overworld",
                     "sceneData": "assets/scenes\\overworld\\overworld_scene_data.json"
+                },
+                {
+                    "name": "title",
+                    "sceneData": "assets/scenes\\title\\title_scene_data.json"
                 }
             ],
             "prefabs": []

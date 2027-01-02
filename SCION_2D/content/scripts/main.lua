@@ -9,26 +9,14 @@
 main = { 
 	[1] = { 
 		init = function()
-			SaveGame.Load()
-			Game.Start()
-			S2D_log("Game started")
+			Game.stack = StateStack()
+			Game.Push(TitleState:Create())
 		end
 	}, 
 	[2] = { 
 		update = function() 
 			Input.Poll()
-			local dt = S2D_DeltaTime()
-			if not Game.IsFrozen() then
-				World.Update(dt)
-			end
-
-			Hud.Update()
-			Dialogue.Update(dt)
-			Menu.Update(dt)
-			ShopWindow.Update(dt)
-			Game.Update(dt)
-			Room.Update(dt)
-			Items.Update(dt)
+			Game.stack:update(S2D_DeltaTime())
 		end
 	}, 
 	[3] = { 

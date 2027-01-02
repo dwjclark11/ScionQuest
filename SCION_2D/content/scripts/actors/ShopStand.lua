@@ -112,7 +112,7 @@ function ShopStand:MarkSold(offer)
 end
 
 function ShopStand:OnInteract(player)
-	ShopWindow.Open(self)
+	ShopState.Open(self)
 	return true
 end
 

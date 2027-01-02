@@ -6,6 +6,7 @@ Hud = {}
 Hud.hearts = {}
 Hud.builtMaxHealth = 0
 Hud.counters = {}
+Hud.slots = {}
 
 local Layer <const> = 4
 local Margin <const> = 16
@@ -14,29 +15,26 @@ local HeartSpacing <const> = 32
 local HeartsPerRow <const> = 8
 local RowSpacing <const> = 32
 local IconSize <const> = 32
-local CounterWidth <const> = 72
-local CounterRowSpacing <const> = 38
+local CounterScale <const> = 1
+local CounterWidth <const> = 36
+local CounterGap <const> = 12
 
 local function BandMiddle(height)
 	return (Room.ScreenTop - height) * 0.5
 end
 
-local function HeartPosition(index)
-	local column = (index - 1) % HeartsPerRow
-	local row = (index - 1) // HeartsPerRow
-	local rowWidth = (HeartsPerRow - 1) * HeartSpacing + IconSize
-	local left = Room.ScreenLeft + Room.Width * Room.Scale - Margin - rowWidth
-	local top = BandMiddle(RowSpacing + IconSize)
-	return left + column * HeartSpacing, top + row * RowSpacing
-end
-
 function Hud.BuildHearts()
-	local count = math.ceil(Hud.player.maxHealth / 2)
+	local player = Hud.player
+	local count = math.ceil(math.min(player.maxHealth, player.MaxHealthCount) / 2)
+	local top = BandMiddle(RowSpacing + IconSize)
 	for index = 1, count do
-		local x, y = HeartPosition(index)
+		local column = (index - 1) % HeartsPerRow
+		local row = (index - 1) // HeartsPerRow
+		local x = Margin + column * HeartSpacing
+		local y = top + row * RowSpacing
 		Hud.hearts[index] = ActorUtils.CreateUISprite("hud_icons", 16, 16, 0, 0, Layer, x, y, HeartScale)
 	end
-	Hud.builtMaxHealth = Hud.player.maxHealth
+	Hud.builtMaxHealth = player.maxHealth
 end
 
 function Hud.ClearHearts()
@@ -46,11 +44,18 @@ function Hud.ClearHearts()
 	Hud.hearts = {}
 end
 
-local function CreateCounter(frame, x, y)
+local CounterDefs =
+{
+	{ key = "rupees", texture = "hud_icons", column = 3, row = 0 },
+	{ key = "keys", texture = "hud_icons", column = 4, row = 0 },
+	{ key = "bombs", texture = "hud_icons", column = 5, row = 0 },
+}
+
+local function CreateCounter(def, x, y)
 	local counter = { value = -1 }
-	counter.icon = ActorUtils.CreateUISprite("hud_icons", 16, 16, frame, 0, Layer, x, y, 2)
-	counter.tens = ActorUtils.CreateUISprite("hud_icons", 8, 16, 0, 1, Layer, x + 40, y, 2)
-	counter.ones = ActorUtils.CreateUISprite("hud_icons", 8, 16, 0, 1, Layer, x + 56, y, 2)
+	counter.icon = ActorUtils.CreateUISprite(def.texture, 16, 16, def.column, def.row, Layer, x, y, CounterScale)
+	counter.tens = ActorUtils.CreateUISprite("hud_icons", 8, 16, 0, 1, Layer, x + 20, y, CounterScale)
+	counter.ones = ActorUtils.CreateUISprite("hud_icons", 8, 16, 0, 1, Layer, x + 28, y, CounterScale)
 	return counter
 end
 
@@ -67,17 +72,58 @@ local function SetCounter(counter, value)
 end
 
 function Hud.BuildCounters()
-	local left = S2D_WindowWidth() - Margin - CounterWidth
-	local top = BandMiddle(CounterRowSpacing * 2 + IconSize)
-	Hud.counters.rupees = CreateCounter(3, left, top)
-	Hud.counters.keys = CreateCounter(4, left, top + CounterRowSpacing)
-	Hud.counters.bombs = CreateCounter(5, left, top + CounterRowSpacing * 2)
+	local total = #CounterDefs * CounterWidth + (#CounterDefs - 1) * CounterGap
+	Hud.counterLeft = S2D_WindowWidth() - Margin - total
+	local top = BandMiddle(16 * CounterScale)
+	for index, def in ipairs(CounterDefs) do
+		local x = Hud.counterLeft + (index - 1) * (CounterWidth + CounterGap)
+		Hud.counters[def.key] = CreateCounter(def, x, top)
+	end
 end
 
 function Hud.UpdateCounters()
 	SetCounter(Hud.counters.rupees, Inventory.rupees)
 	SetCounter(Hud.counters.keys, Inventory.keys)
 	SetCounter(Hud.counters.bombs, Inventory.bombs)
+end
+
+local SlotSize <const> = 56
+local SlotGap <const> = 16
+local SlotIconScale <const> = 2
+
+local function CreateSlot(x, y)
+	Ui.CreateFill(x - 2, y - 2, SlotSize + 4, SlotSize + 4, Ui.Colors.border, Layer)
+	Ui.CreateFill(x, y, SlotSize, SlotSize, Ui.Colors.fill, Layer + 1)
+end
+
+local function CreateSlotIcon(x, y, iconName)
+	local cell = ShopIcons.Cells[iconName]
+	local offset = (SlotSize - 16 * SlotIconScale) * 0.5
+	return ActorUtils.CreateUISprite(
+		ShopIcons.Texture, 16, 16, cell.column, cell.row, Layer + 2, x + offset, y + offset, SlotIconScale
+	)
+end
+
+function Hud.BuildSlots()
+	local middleLeft = Margin + HeartsPerRow * HeartSpacing
+	local middleRight = Hud.counterLeft
+	local swordLeft = middleLeft + (middleRight - middleLeft - SlotSize * 2 - SlotGap) * 0.5
+	local itemLeft = swordLeft + SlotSize + SlotGap
+	local top = BandMiddle(SlotSize)
+	CreateSlot(swordLeft, top)
+	CreateSlot(itemLeft, top)
+	Hud.slots.sword = CreateSlotIcon(swordLeft, top, "sword")
+	Hud.slots.item = CreateSlotIcon(itemLeft, top, "sword")
+end
+
+function Hud.UpdateItem()
+	local def = Items.Defs[Items.selected]
+	ActorUtils.SetHidden(Hud.slots.item, def == nil)
+
+	if def then
+		local cell = ShopIcons.Cells[def.icon]
+		ActorUtils.SetFrame(Hud.slots.item, cell.column, cell.row)
+	end
 end
 
 Hud.Create = function(player)
@@ -88,6 +134,9 @@ Hud.Create = function(player)
 	Hud.BuildHearts()
 	Hud.BuildCounters()
 	Hud.UpdateCounters()
+	Hud.slots = {}
+	Hud.BuildSlots()
+	Hud.UpdateItem()
 end
 
 function Hud.UpdateHearts()
@@ -112,4 +161,5 @@ end
 Hud.Update = function()
 	Hud.UpdateHearts()
 	Hud.UpdateCounters()
+	Hud.UpdateItem()
 end

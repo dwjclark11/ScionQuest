@@ -5,8 +5,11 @@
 
 
 ScriptList = { 
+	"scripts\\Game.lua", 
 	"scripts\\actors\\items\\Items.lua", 
 	"scripts\\utilities\\SaveGame.lua", 
+	"scripts\\utilities\\StateUtils.lua", 
+	"scripts\\utilities\\Slide.lua", 
 	"scripts\\World.lua", 
 	"scripts\\utilities\\ActorUtils.lua", 
 	"scripts\\utilities\\CombatUtils.lua", 
@@ -41,9 +44,16 @@ ScriptList = {
 	"scripts\\ui\\Dialogue.lua", 
 	"scripts\\ui\\Menu.lua", 
 	"scripts\\ui\\ShopWindow.lua", 
+	"scripts\\ui\\ItemMenu.lua", 
 	"scripts\\actors\\Talker.lua", 
 	"scripts\\actors\\ShopStand.lua", 
 	"scripts\\actors\\Player.lua", 
 	"scripts\\Inventory.lua", 
-	"scripts\\Game.lua", 
+	"scripts\\states\\GameState.lua", 
+	"scripts\\states\\ShopState.lua", 
+	"scripts\\states\\DialogueState.lua", 
+	"scripts\\states\\PauseState.lua", 
+	"scripts\\states\\GameOverState.lua", 
+	"scripts\\states\\TitleState.lua", 
+	"scripts\\states\\ItemMenuState.lua", 
 }
