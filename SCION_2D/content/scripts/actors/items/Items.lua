@@ -7,6 +7,7 @@ Items.Order =
 {
 	"Bomb",
 	"Boomerang",
+	"Bow",
 }
 
 Items.NewOwned = function()
@@ -40,6 +41,19 @@ Items.Defs =
 		cooldown = 0.1,
 		CanUse = function() return Boomerang.active == nil end,
 		Use = function(player) Boomerang.Throw(player) end,
+	},
+	Bow =
+	{
+		title = "Bow",
+		info = "Shoots arrows.",
+		icon = "bow",
+		cooldown = 0.35,
+		Count = function() return Inventory.arrows end,
+		CanUse = function() return Inventory.arrows > 0 end,
+		Use = function(player)
+			Inventory.UseArrow()
+			Arrow.Shoot(player)
+		end,
 	},
 }
 

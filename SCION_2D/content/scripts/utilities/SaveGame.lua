@@ -4,7 +4,7 @@ Copyright @ Jadeite Games Studios 2026 All Rights Reserved
 SaveGame = {}
 
 SaveGame.Path = "savegame.txt"
-SaveGame.Fields = { "version", "health", "maxHealth", "rupees", "keys", "bombs" }
+SaveGame.Fields = { "version", "health", "maxHealth", "rupees", "keys", "bombs", "arrows" }
 
 local SetPrefixes <const> = { flag = "flags", item = "items" }
 
@@ -21,7 +21,7 @@ end
 SaveGame.Defaults = function()
 	return
 	{
-		version = 1, health = 6, maxHealth = 6, rupees = 0, keys = 0, bombs = 0,
+		version = 1, health = 6, maxHealth = 6, rupees = 0, keys = 0, bombs = 0, arrows = 0,
 		flags = {}, items = Items.NewOwned(),
 	}
 end
@@ -79,6 +79,7 @@ SaveGame.Capture = function()
 	data.rupees = Inventory.rupees
 	data.keys = Inventory.keys
 	data.bombs = Inventory.bombs
+	data.arrows = Inventory.arrows
 	data.items = Items.CopyOwned()
 	data.selected = Items.selected
 end
@@ -90,11 +91,15 @@ SaveGame.Apply = function()
 	Inventory.rupees = data.rupees
 	Inventory.keys = data.keys
 	Inventory.bombs = data.bombs
+	Inventory.arrows = data.arrows
 	Items.Restore(data.items, data.selected)
 end
 
-SaveGame.Save = function()
+SaveGame.Save = function(bFullHealth)
 	SaveGame.Capture()
+	if bFullHealth then
+		SaveGame.data.health = SaveGame.data.maxHealth
+	end
 	return Filesystem.write_file(SaveGame.Path, SaveGame.Serialize())
 end
 

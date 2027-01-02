@@ -63,14 +63,14 @@
                     "bTilemap": false
                 },
                 {
-                    "name": "shots",
-                    "path": "assets\\textures\\shots.png",
+                    "name": "dungeon_objects",
+                    "path": "assets\\textures\\dungeon_objects.png",
                     "bPixelArt": true,
                     "bTilemap": false
                 },
                 {
-                    "name": "dungeon_objects",
-                    "path": "assets\\textures\\dungeon_objects.png",
+                    "name": "shots",
+                    "path": "assets\\textures\\shots.png",
                     "bPixelArt": true,
                     "bTilemap": false
                 },

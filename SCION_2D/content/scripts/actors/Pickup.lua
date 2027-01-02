@@ -48,6 +48,19 @@ local function UnlockItem(def)
 	Items.Unlock(def.item)
 end
 
+local function AddArrows(def)
+	Inventory.AddArrows(def.amount)
+end
+
+local function CanAddArrows()
+	return Inventory.arrows < Inventory.MaxArrows
+end
+
+local function UnlockBow(def)
+	Items.Unlock(def.item)
+	Inventory.AddArrows(def.amount)
+end
+
 Pickup.Kinds =
 {
 	Heart = { frame = 0, OnCollect = Heal, CanCollect = CanHeal },
@@ -58,6 +71,8 @@ Pickup.Kinds =
 	Bomb = { frame = 5, amount = 4, OnCollect = AddBombs, CanCollect = CanAddBomb },
 	HeartContainer = { frame = 0, tint = { 255, 210, 90 }, OnCollect = AddHeartContainer, CanCollect = CanAddHeartContainer },
 	ItemBoomerang = { icon = "boomerang", item = "Boomerang", OnCollect = UnlockItem },
+	Arrows = { icon = "arrows", amount = 5, OnCollect = AddArrows, CanCollect = CanAddArrows },
+	ItemBow = { icon = "bow", item = "Bow", amount = 10, OnCollect = UnlockBow },
 }
 
 Pickup.GetIcon = function(def)

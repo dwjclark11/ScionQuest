@@ -49,6 +49,7 @@ local CounterDefs =
 	{ key = "rupees", texture = "hud_icons", column = 3, row = 0 },
 	{ key = "keys", texture = "hud_icons", column = 4, row = 0 },
 	{ key = "bombs", texture = "hud_icons", column = 5, row = 0 },
+	{ key = "arrows", texture = ShopIcons.Texture, column = ShopIcons.Cells.arrows.column, row = ShopIcons.Cells.arrows.row },
 }
 
 local function CreateCounter(def, x, y)
@@ -85,6 +86,7 @@ function Hud.UpdateCounters()
 	SetCounter(Hud.counters.rupees, Inventory.rupees)
 	SetCounter(Hud.counters.keys, Inventory.keys)
 	SetCounter(Hud.counters.bombs, Inventory.bombs)
+	SetCounter(Hud.counters.arrows, Inventory.arrows)
 end
 
 local SlotSize <const> = 56
